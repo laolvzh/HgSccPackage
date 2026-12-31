@@ -1,7 +1,7 @@
 ﻿<Window x:Class="HgSccHelper.BundleWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="BundleWindow"
+    Title="打包"
     TextOptions.TextFormattingMode="Display"
     Height="Auto"
     Width="Auto"
@@ -57,7 +57,7 @@
                     <RowDefinition></RowDefinition>
                     <RowDefinition></RowDefinition>
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Grid.Column="0" Content="Target Revision:"
+                <Label Grid.Row="0" Grid.Column="0" Content="目标修订版本："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <ComboBox Grid.Row="0" Grid.Column="1" Name="comboTargetRevision"
@@ -67,14 +67,14 @@
                           ItemsPanel="{StaticResource PathItemsPanelTemplate}"
                           Margin="5" IsEditable="True">
                 </ComboBox>
-                <Label Grid.Row="1" Grid.Column="0" Content="Target Desc:"
+                <Label Grid.Row="1" Grid.Column="0" Content="目标说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="1" Grid.Column="1"
                          Margin="5" IsTabStop="False"
                          Name="targetDesc" IsReadOnly="True">
                 </TextBox>
-                <Label Grid.Row="2" Grid.Column="0" Content="Base Revision:"
+                <Label Grid.Row="2" Grid.Column="0" Content="基准修订版本："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <ComboBox Grid.Row="2" Grid.Column="1" Name="comboBaseRevision"
@@ -84,7 +84,7 @@
                           ItemsPanel="{StaticResource PathItemsPanelTemplate}"
                           Margin="5" IsEditable="True">
                 </ComboBox>
-                <Label Grid.Row="3" Grid.Column="0" Content="Base Desc:"
+                <Label Grid.Row="3" Grid.Column="0" Content="基准说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="3" Grid.Column="1"
@@ -92,9 +92,9 @@
                          Name="baseDesc" IsReadOnly="True">
                 </TextBox>
                 <CheckBox Grid.Row="4" Grid.Column="1" Name="checkBundleAll"                          
-                          Content="Bundle all changesets in the repository"
+                          Content="打包仓库中的所有变更集"
                           Margin="5" Click="checkBundleAll_Click"></CheckBox>
-                <Label Grid.Row="5" Grid.Column="0" Content="Destination path:"
+                <Label Grid.Row="5" Grid.Column="0" Content="目标路径："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <Grid Grid.Row="5" Grid.Column="1">
@@ -107,15 +107,15 @@
                              Margin="5,5,0,5" Name="textDestPath">
                     </TextBox>
                     <Button Grid.Column="1" Click="Browse_Click"
-                        Content="Browse..." MinHeight="23" MinWidth="75" Margin="5"></Button>
+                        Content="浏览..." MinHeight="23" MinWidth="75" Margin="5"></Button>
                 </Grid>
             </Grid>
             <StackPanel HorizontalAlignment="Right"
                         Orientation="Horizontal">
                 <Button Name="btnBundle" Height="23" Width="75"
-                        Content="Bundle" IsDefault="True" Click="btnBundle_Click"></Button>
+                        Content="打包" IsDefault="True" Click="btnBundle_Click"></Button>
                 <Button Name="Cancel" Height="23" Width="75"
-                        Content="Cancel" Margin="5" Click="Cancel_Click"></Button>
+                        Content="取消" Margin="5" Click="Cancel_Click"></Button>
             </StackPanel>
         </StackPanel>
     </Grid>

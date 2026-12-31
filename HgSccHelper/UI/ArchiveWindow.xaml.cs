@@ -120,7 +120,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Arhive: '{0}'", WorkingDir);
+			Title = string.Format("归档：'{0}'", WorkingDir);
 
 			string archive_type;
 			if (Cfg.Get(CfgPath, "ArchiveType", out archive_type, ""))
@@ -250,7 +250,7 @@ namespace HgSccHelper
 
 			if (Target == null)
 			{
-				revisionDesc.Text = "Invalid Revision";
+				revisionDesc.Text = "无效的修订版本";
 				btnArchive.IsEnabled = false;
 			}
 			else
@@ -286,7 +286,7 @@ namespace HgSccHelper
 		{
 			if (Target == null)
 			{
-				MessageBox.Show("Invalid revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -299,11 +299,11 @@ namespace HgSccHelper
 
 			if (!hg_archive.Archive(WorkingDir, Target.SHA1, options, archive_type.ArchiveType, DestinationPath.Quote()))
 			{
-			    MessageBox.Show("An error occured while archive", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			    MessageBox.Show("归档时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			    return;
 			}
 
-			MessageBox.Show("Archive was successfull", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+			MessageBox.Show("归档成功", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 			Close();
 		}
 
@@ -353,7 +353,7 @@ namespace HgSccHelper
 			{
 				using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 				{
-					dlg.Description = "Browse for Destination Path...";
+					dlg.Description = "浏览目标路径...";
 					dlg.ShowNewFolderButton = true;
 					dlg.SelectedPath = WorkingDir;
 
@@ -374,7 +374,7 @@ namespace HgSccHelper
 				dlg.CheckFileExists = false;
 				dlg.FileName = DestinationPath;
 				dlg.Filter = String.Format("{0}|*{1}", info.ArchiveType.Description(), info.ArchiveType.FileExtension());
-				dlg.Title = "Browse for Destination Path...";
+				dlg.Title = "浏览目标路径...";
 				dlg.RestoreDirectory = true;
 
 				var result = dlg.ShowDialog(this);

@@ -126,7 +126,7 @@ namespace HgSccHelper
 		//-----------------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Revert: '{0}'", WorkingDir);
+			Title = string.Format("还原：'{0}'", WorkingDir);
 
 			listFilesGrid.LoadCfg(RevertWindow.CfgPath, "ListFilesGrid");
 
@@ -339,7 +339,7 @@ namespace HgSccHelper
 			var checked_list = checked_items.ToList();
 			if (checked_list.Count == 0)
 			{
-				MessageBox.Show("There are no files selected to revert", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+				MessageBox.Show("未选择要还原的文件", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 				return;
 			}
 
@@ -418,7 +418,7 @@ namespace HgSccHelper
 
 			if (!is_different)
 			{
-				MessageBox.Show("File: " + item.FileInfo.File + " is up to date", "Diff",
+				MessageBox.Show("文件：" + item.FileInfo.File + " 已是最新", "比较",
 					MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 
@@ -601,7 +601,7 @@ namespace HgSccHelper
 				if (FileInfo.Status == HgFileStatus.Added
 					&& !String.IsNullOrEmpty(FileInfo.CopiedFrom))
 				{
-					str += String.Format("\n[copied from: {0}]", FileInfo.CopiedFrom);
+					str += String.Format("\n[复制自：{0}]", FileInfo.CopiedFrom);
 				}
 
 				return str;

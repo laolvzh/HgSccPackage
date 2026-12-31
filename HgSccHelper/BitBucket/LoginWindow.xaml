@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:BitBucket="clr-namespace:HgSccHelper.BitBucket"
-    Title="Login to BitBucket"
+    Title="登录 BitBucket"
     Height="Auto"
     Width="400"
     TextOptions.TextFormattingMode="Display"
@@ -20,14 +20,14 @@
         <StackPanel Grid.Row="1" 
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
-            <Button Content="OK"
+            <Button Content="确定"
                     IsDefault="True"
                     Click="OK_Click"
                     MinWidth="75"
                     MinHeight="25"
                     Margin="5,5,0,5">
             </Button>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     IsCancel="True"
                     MinWidth="75"
                     MinHeight="25"

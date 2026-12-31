@@ -66,7 +66,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Merge: '{0}'", WorkingDir);
+			Title = string.Format("合并：'{0}'", WorkingDir);
 
 			// FIXME: Parents
 			CurrentRevision = HgClient.Identify();
@@ -79,8 +79,8 @@ namespace HgSccHelper
 
 			if (CurrentRevision.Parents.Count == 2)
 			{
-				MessageBox.Show("There is allready active merge.\nYou should either commit it first or make a clean update",
-					"Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("当前已有进行中的合并。\n请先提交合并结果，或执行干净更新。",
+					"错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				Close();
 				return;
 			}
@@ -97,7 +97,7 @@ namespace HgSccHelper
 
 			if (CurrentRevision.SHA1 == Target.SHA1)
 			{
-				MessageBox.Show("You can not merge to current revision", "Error",
+				MessageBox.Show("无法合并到当前修订版本", "错误",
 					MessageBoxButton.OK, MessageBoxImage.Error);
 				Close();
 				return;
@@ -205,8 +205,8 @@ namespace HgSccHelper
 
 			if (CurrentRevision.HaveUncommitedChanges)
 			{
-				var result = MessageBox.Show("There are uncommited changed.\nAre you sure to force merge ?",
-					"Warning", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+				var result = MessageBox.Show("存在未提交的更改。\n确定要强制合并吗？",
+					"警告", MessageBoxButton.OKCancel, MessageBoxImage.Question);
 
 				if (result != MessageBoxResult.OK)
 					return;
@@ -285,7 +285,7 @@ namespace HgSccHelper
 			{
 				case HgThreadStatus.Completed:
 					{
-						var msg = String.Format("[Operation completed. Exit code: {0}]", completed.ExitCode);
+						var msg = String.Format("[操作已完成。退出代码：{0}]", completed.ExitCode);
 						Worker_NewMsg(msg);
 						is_merge_successful = (completed.ExitCode == 0);
 						break;
@@ -309,7 +309,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		void Error_Handler(string msg)
 		{
-			var error_msg = string.Format("[Error: {0}]", msg);
+			var error_msg = string.Format("[错误：{0}]", msg);
 			Dispatcher.Invoke(DispatcherPriority.Normal,
 					new Action<string>(Worker_NewMsg), error_msg);
 		}

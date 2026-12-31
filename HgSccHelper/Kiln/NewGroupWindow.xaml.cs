@@ -96,7 +96,7 @@ namespace HgSccHelper.Kiln
 		{
 			if (String.IsNullOrEmpty(GroupName))
 			{
-				MessageBox.Show("Group name must not be empty", "Error",
+				MessageBox.Show("组名称不能为空", "错误",
 								MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}

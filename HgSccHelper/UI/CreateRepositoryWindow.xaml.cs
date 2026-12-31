@@ -103,8 +103,8 @@ namespace HgSccHelper.UI
 				var location = textCustomLocation.Text;
 				if (String.IsNullOrEmpty(location))
 				{
-					MessageBox.Show("You should select custom location for repository",
-						"Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+					MessageBox.Show("请选择仓库的自定义位置",
+						"警告", MessageBoxButton.OK, MessageBoxImage.Exclamation);
 					return;
 				}
 
@@ -137,7 +137,7 @@ namespace HgSccHelper.UI
 		{
 			using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 			{
-				dlg.Description = "Browse for repository path...";
+				dlg.Description = "浏览仓库路径...";
 				dlg.ShowNewFolderButton = true;
 
 				if (!String.IsNullOrEmpty(ProjectLocation))

@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:HgSccHelper"
     x:Name="root"
-    Title="TagsWindow"
+    Title="标签"
     TextOptions.TextFormattingMode="Display"
     Height="Auto"
     Width="Auto"
@@ -60,7 +60,7 @@
                     <RowDefinition></RowDefinition>
                     <RowDefinition></RowDefinition>
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Grid.Column="0" Content="Tag:"
+                <Label Grid.Row="0" Grid.Column="0" Content="标签："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <ComboBox Grid.Row="0" Grid.Column="1" Name="comboTag"
@@ -70,14 +70,14 @@
                           ItemsPanel="{StaticResource PathItemsPanelTemplate}"
                           Margin="5" IsEditable="True">
                 </ComboBox>
-                <Label Grid.Row="1" Grid.Column="0" Content="Tag Desc:"
+                <Label Grid.Row="1" Grid.Column="0" Content="标签说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="1" Grid.Column="1"
                          Margin="5"
                          Name="textTagDesc" IsReadOnly="True">
                 </TextBox>
-                <Label Grid.Row="2" Grid.Column="0" Content="Target Rev:"
+                <Label Grid.Row="2" Grid.Column="0" Content="目标修订版本："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="2" Grid.Column="1"
@@ -85,7 +85,7 @@
                          TextChanged="targetRev_TextChanged"
                          Name="textRev">
                 </TextBox>
-                <Label Grid.Row="3" Grid.Column="0" Content="Target Desc:"
+                <Label Grid.Row="3" Grid.Column="0" Content="目标说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="3" Grid.Column="1"
@@ -95,17 +95,17 @@
             </Grid>
             <StackPanel>
                 <CheckBox Name="checkLocal"
-                          Content="Tag is local"
+                          Content="标签为本地标签"
                           Margin="5,5,5,0">
                 </CheckBox>
                 <CheckBox Name="checkReplace"
-                          Content="Replace existing tag"
+                          Content="替换现有标签"
                           Margin="5,5,5,0">
                 </CheckBox>
                 <StackPanel IsEnabled="{Binding ElementName=checkLocal, Path=IsChecked,
                                 Converter={StaticResource OppositeConverter}}">
                     <CheckBox Name="checkCustomMessage"
-                          Content="Use custom commit message"
+                          Content="使用自定义提交消息"
                           Margin="5,5,5,0">
                     </CheckBox>
                     <TextBox Margin="5"
@@ -117,11 +117,11 @@
             <StackPanel HorizontalAlignment="Right"
                         Orientation="Horizontal">
                 <Button Name="btnAdd" Height="23" Width="75"
-                        Content="Add" IsDefault="True" Margin="5" Click="btnAdd_Click"></Button>
+                        Content="添加" IsDefault="True" Margin="5" Click="btnAdd_Click"></Button>
                 <Button Name="btnRemove" Height="23" Width="75"
-                        Content="Remove" Click="btnRemove_Click"></Button>
+                        Content="移除" Click="btnRemove_Click"></Button>
                 <Button Name="Cancel" Height="23" Width="75"
-                        Content="Cancel" Margin="5" IsCancel="True" Click="Cancel_Click"></Button>
+                        Content="取消" Margin="5" IsCancel="True" Click="Cancel_Click"></Button>
             </StackPanel>
         </StackPanel>
     </Grid>

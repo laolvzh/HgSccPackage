@@ -37,35 +37,35 @@ namespace HgSccHelper
 	public partial class CommitWindow : Window
 	{
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand CommitCommand = new RoutedUICommand("Commit",
+		public static RoutedUICommand CommitCommand = new RoutedUICommand("提交",
 			"Commit", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand MarkResolvedCommand = new RoutedUICommand("Mark Resolved",
+		public static RoutedUICommand MarkResolvedCommand = new RoutedUICommand("标记为已解决",
 			"MarkResolved", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand MarkUnresolvedCommand = new RoutedUICommand("Mark Unresolved",
+		public static RoutedUICommand MarkUnresolvedCommand = new RoutedUICommand("标记为未解决",
 			"MarkUnresolved", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand RestartMergeCommand = new RoutedUICommand("Restart Merge",
+		public static RoutedUICommand RestartMergeCommand = new RoutedUICommand("重新合并",
 			"RestartMerge", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand SetBranchNameCommand = new RoutedUICommand("Set Branch Name",
+		public static RoutedUICommand SetBranchNameCommand = new RoutedUICommand("设置分支名称",
 			"SetBranchName", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ResetBranchNameCommand = new RoutedUICommand("Reset Branch Name",
+		public static RoutedUICommand ResetBranchNameCommand = new RoutedUICommand("重置分支名称",
 			"ResetBranchName", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand CloseNamedBranchCommand = new RoutedUICommand("Close Named Branch",
+		public static RoutedUICommand CloseNamedBranchCommand = new RoutedUICommand("关闭命名分支",
 			"CloseNamedBranch", typeof(CommitWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ClearPendingBranchCloseCommand = new RoutedUICommand("Clear Pending Branch Close",
+		public static RoutedUICommand ClearPendingBranchCloseCommand = new RoutedUICommand("清除待关闭分支",
 			"ClearPendingBranchClose", typeof(CommitWindow));
 
 		ObservableCollection<CommitItem> commit_items;
@@ -228,7 +228,7 @@ namespace HgSccHelper
 		//-----------------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Commit: '{0}'", WorkingDir);
+			Title = string.Format("提交：'{0}'", WorkingDir);
 
 			listFilesGrid.LoadCfg(CommitWindow.CfgPath, "ListFilesGrid");
 
@@ -295,7 +295,7 @@ namespace HgSccHelper
 				rowUsername.Visibility = Visibility.Visible;
 
 				labelUsername.Foreground = new SolidColorBrush(ThemeManager.Instance.Current.ErrorColor);
-				labelUsername.Content = "Set your username to use with mercurial. Example: John Doe <johndoe@example.com>";
+				labelUsername.Content = "设置用于 Mercurial 的用户名。示例：张三 <zhangsan@example.com>";
 			}
 			else
 			{
@@ -496,15 +496,15 @@ namespace HgSccHelper
 			if (dirty_sub_repos.Count > 0)
 			{
 				var msg = new StringBuilder();
-				msg.AppendLine("Please commit the following subrepo(s) individually:");
+				msg.AppendLine("请分别提交以下子仓库：");
 				msg.AppendLine();
 				foreach (var sub_repo in dirty_sub_repos)
 					msg.AppendLine(sub_repo);
 
 				msg.AppendLine();
-				msg.AppendLine("Do you want to force commit from main repo? [NOT RECOMMENDED]");
+				msg.AppendLine("是否要从主仓库强制提交？[不推荐]");
 
-				var msg_result = MessageBox.Show(msg.ToString(), "One or more sub repository contain uncommitted changes",
+				var msg_result = MessageBox.Show(msg.ToString(), "一个或多个子仓库包含未提交的更改",
 					MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
 				
 				if (msg_result != MessageBoxResult.OK)
@@ -743,7 +743,7 @@ namespace HgSccHelper
 		{
 			if (String.IsNullOrEmpty(CommitMessage))
 			{
-				MessageBox.Show("You should specify commit message", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+				MessageBox.Show("请输入提交消息", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
 				return;
 			}
 
@@ -755,7 +755,7 @@ namespace HgSccHelper
 			{
 				if (commit_items.Any(item => item.ResolveStatus == ResolveStatus.Unresolved))
 				{
-					MessageBox.Show("There are files with unresolved status.\nYou must merge them or mark as resolved.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+					MessageBox.Show("存在状态为未解决的文件。\n请先合并或将它们标记为已解决。", "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
 					return;
 				}
 
@@ -803,7 +803,7 @@ namespace HgSccHelper
 				var checked_list = checked_items.ToList();
 				if (checked_list.Count == 0)
 				{
-					MessageBox.Show("There are no files selected to commit", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+					MessageBox.Show("未选择要提交的文件", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 					return;
 				}
 
@@ -814,8 +814,8 @@ namespace HgSccHelper
 				{
 					var del_result =
 						MessageBox.Show(
-							"You are trying to commit the files which are deleted localy, but not removed in mercurial.\nAre you sure to proceed ?",
-							"Warning", MessageBoxButton.OKCancel, MessageBoxImage.Warning);
+							"你正在尝试提交已在本地删除、但尚未在 Mercurial 中移除的文件。\n确定要继续吗？",
+							"警告", MessageBoxButton.OKCancel, MessageBoxImage.Warning);
 
 					if (del_result != MessageBoxResult.OK)
 						return;
@@ -841,7 +841,7 @@ namespace HgSccHelper
 					}
 					catch (HgCommandLineException)
 					{
-						MessageBox.Show("Resulted command line for hg.exe is too long. In this situation you can only commit all changed files (which is equivalent to invoking hg.exe without specified files).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						MessageBox.Show("生成的 hg.exe 命令行过长。此时只能提交所有已更改的文件（相当于不带文件参数调用 hg.exe）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 						return;
 					}
 				}
@@ -925,7 +925,7 @@ namespace HgSccHelper
 
 			if (!is_different)
 			{
-				MessageBox.Show("File: " + item.FileInfo.File + " is up to date", "Diff",
+				MessageBox.Show("文件：" + item.FileInfo.File + " 已是最新", "比较",
 					MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 
@@ -968,7 +968,7 @@ namespace HgSccHelper
 
 			if (!is_different)
 			{
-				MessageBox.Show("File: " + item.FileInfo.File + " is up to date", "Diff",
+				MessageBox.Show("文件：" + item.FileInfo.File + " 已是最新", "比较",
 					MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 
@@ -994,7 +994,7 @@ namespace HgSccHelper
 
 			if (!is_different)
 			{
-				MessageBox.Show("File: " + item.FileInfo.File + " is up to date", "Diff",
+				MessageBox.Show("文件：" + item.FileInfo.File + " 已是最新", "比较",
 					MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 
@@ -1245,8 +1245,8 @@ namespace HgSccHelper
 				bool is_forced = false;
 				if (branches.Any(branch => branch.Name == wnd.BranchName))
 				{
-					var msg = String.Format("The branch with name '{0}' is allready exists.\nAre you sure to force branch name change ?", wnd.BranchName);
-					var result = MessageBox.Show(msg, "Question", MessageBoxButton.YesNo, MessageBoxImage.Question);
+					var msg = String.Format("名为“{0}”的分支已存在。\n确定要强制更改分支名称吗？", wnd.BranchName);
+					var result = MessageBox.Show(msg, "询问", MessageBoxButton.YesNo, MessageBoxImage.Question);
 					if (result != MessageBoxResult.Yes)
 						return;
 
@@ -1259,7 +1259,7 @@ namespace HgSccHelper
 
 				if (!HgClient.SetBranchName(wnd.BranchName, options))
 				{
-					MessageBox.Show("Unable to set branch name", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("无法设置分支名称", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 
@@ -1339,7 +1339,7 @@ namespace HgSccHelper
 
 			if (String.IsNullOrEmpty(username))
 			{
-				MessageBox.Show("Username must not be empty", "Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+				MessageBox.Show("用户名不能为空", "警告", MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}
 
@@ -1347,7 +1347,7 @@ namespace HgSccHelper
 			var mercurial_ini = Util.GetUserMercurialIni();
 			if (mercurial_ini == null)
 			{
-				MessageBox.Show("Unable to change username", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无法更改用户名", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 

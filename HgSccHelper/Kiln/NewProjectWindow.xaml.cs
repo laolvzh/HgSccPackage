@@ -108,7 +108,7 @@ namespace HgSccHelper.Kiln
 		{
 			if (String.IsNullOrEmpty(ProjectName))
 			{
-				MessageBox.Show("Project name must not be empty", "Error",
+				MessageBox.Show("项目名称不能为空", "错误",
 								MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}

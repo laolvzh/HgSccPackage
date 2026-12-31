@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="clr-namespace:HgSccHelper.UI"
-    Title="RevertWindow"
+    Title="还原"
     TextOptions.TextFormattingMode="Display"
     Height="600"
     Width="1026"
@@ -58,24 +58,24 @@
         </Grid.RowDefinitions>
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Diff Previous"
+                <Button Content="与上一版本比较"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.DiffPreviousCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="File History"
+                <Button Content="文件历史"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.FileHistoryCommand}"
                         MinWidth="75" />
-                <Button Content="Annotate"
+                <Button Content="文件注释"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.AnnotateCommand}"
                         MinWidth="75" />
-                <Button Content="Grep"
+                <Button Content="搜索"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.GrepCommand}"
                         MinWidth="75" />
-                <Button Content="ViewFile"
+                <Button Content="查看文件"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ViewFileCommand}"
                         MinWidth="75" />
@@ -92,7 +92,7 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Margin="5"  Content="Files:"></Label>
+                <Label Grid.Row="0" Margin="5"  Content="文件："></Label>
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" MinWidth="75"></ColumnDefinition>
@@ -119,8 +119,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.HeaderTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Header="Status" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
-                                <GridViewColumn Header="Path" Width="850" DisplayMemberBinding="{Binding PathViewString}" />
+                                <GridViewColumn Header="状态" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
+                                <GridViewColumn Header="路径" Width="850" DisplayMemberBinding="{Binding PathViewString}" />
                             </GridView>
                         </ListView.View>
                         <ListView.InputBindings>
@@ -161,7 +161,7 @@
                           Collapsed="expanderDiff_Collapsed"
                           x:Name="expanderDiff">
                         <Expander.Header>
-                            <Label Content="Show Diff">
+                            <Label Content="显示差异">
                                 <Label.LayoutTransform>
                                     <RotateTransform Angle="270"></RotateTransform>
                                 </Label.LayoutTransform>
@@ -177,9 +177,9 @@
             </Grid>
             <StackPanel Grid.Row="1"
                     Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Revert" MinWidth="75" MinHeight="25" Margin="0,5"
+                <Button Content="还原" MinWidth="75" MinHeight="25" Margin="0,5"
                     Name="btnRevert" IsDefault="True" Click="btnRevert_Click"></Button>
-                <Button Content="Cancel" MinWidth="75" MinHeight="25" Margin="5"
+                <Button Content="取消" MinWidth="75" MinHeight="25" Margin="5"
                     Name="btnCancel" IsCancel="True"></Button>
             </StackPanel>
         </Grid>

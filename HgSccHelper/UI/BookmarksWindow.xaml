@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:HgSccHelper"
     x:Name="root"
-    Title="BookmarksWindow"
+    Title="书签"
     TextOptions.TextFormattingMode="Display"
     Height="Auto"
     Width="Auto"
@@ -60,7 +60,7 @@
                     <RowDefinition></RowDefinition>
                     <RowDefinition></RowDefinition>
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Grid.Column="0" Content="Bookmark:"
+                <Label Grid.Row="0" Grid.Column="0" Content="书签："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <ComboBox Grid.Row="0" Grid.Column="1" Name="comboBookmarks"
@@ -70,14 +70,14 @@
                           ItemsPanel="{StaticResource PathItemsPanelTemplate}"
                           Margin="5" IsEditable="True">
                 </ComboBox>
-                <Label Grid.Row="1" Grid.Column="0" Content="Bookmark Desc:"
+                <Label Grid.Row="1" Grid.Column="0" Content="书签说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="1" Grid.Column="1"
                          Margin="5"
                          Name="textBookmarkDesc" IsReadOnly="True">
                 </TextBox>
-                <Label Grid.Row="2" Grid.Column="0" Content="Target Rev:"
+                <Label Grid.Row="2" Grid.Column="0" Content="目标修订版本："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="2" Grid.Column="1"
@@ -85,7 +85,7 @@
                          TextChanged="targetRev_TextChanged"
                          Name="textRev">
                 </TextBox>
-                <Label Grid.Row="3" Grid.Column="0" Content="Target Desc:"
+                <Label Grid.Row="3" Grid.Column="0" Content="目标说明："
                        HorizontalAlignment="Right"
                        Margin="5"></Label>
                 <TextBox Grid.Row="3" Grid.Column="1"
@@ -97,14 +97,14 @@
                 <StackPanel HorizontalAlignment="Left"
                         Orientation="Horizontal">
                     <Button Name="btnAdd" Height="23" Width="75"
-                        Content="Add" IsDefault="True" Margin="5" Click="btnAdd_Click"></Button>
+                        Content="添加" IsDefault="True" Margin="5" Click="btnAdd_Click"></Button>
                     <Button Name="btnMove" Height="23" Width="75"
-                        Content="Move" IsDefault="True" Click="btnMove_Click"></Button>
+                        Content="移动" IsDefault="True" Click="btnMove_Click"></Button>
                     <Button Name="btnRemove" Height="23" Width="75" Margin="5" 
-                        Content="Remove" Click="btnRemove_Click"></Button>
+                        Content="移除" Click="btnRemove_Click"></Button>
                 </StackPanel>
                 <Button Name="btnClose" Height="23" Width="75" HorizontalAlignment="Right"
-                        Content="Close" Margin="5" IsCancel="True" Click="Cancel_Click"></Button>
+                        Content="关闭" Margin="5" IsCancel="True" Click="Cancel_Click"></Button>
             </Grid>
         </StackPanel>
     </Grid>

@@ -44,7 +44,7 @@ namespace HgSccHelper
 				if (Status == HgFileStatus.Added || Status == HgFileStatus.Modified)
 				{
 					if (!String.IsNullOrEmpty(CopiedFrom))
-						str += String.Format("\n[copied from: {0}]", CopiedFrom);
+						str += String.Format("\n[复制自：{0}]", CopiedFrom);
 				}
 
 				return str;

@@ -144,7 +144,7 @@ namespace HgSccHelper
 			{
 				if (!File.Exists(diff_tool))
 				{
-					MessageBox.Show("File: " + diff_tool + " is not exist", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("文件：" + diff_tool + " 不存在", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return false;
 				}
 			}

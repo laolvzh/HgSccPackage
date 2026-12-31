@@ -4,7 +4,7 @@
     xmlns:local="clr-namespace:HgSccHelper"
     xmlns:ui="clr-namespace:HgSccHelper.UI"
     xmlns:converters="clr-namespace:HgSccHelper.UI.Converters"
-    Title="GrepWindow"
+    Title="正则搜索"
     TextOptions.TextFormattingMode="Display"
     x:Name="root"
     Height="600"
@@ -72,36 +72,36 @@
         </Grid.RowDefinitions>
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Diff Previous"
+                <Button Content="与上一版本比较"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.DiffPreviousCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="File History"
+                <Button Content="文件历史"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.FileHistoryCommand}"
                         MinWidth="75" />
-                <Button Content="Annotate"
+                <Button Content="文件注释"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.AnnotateCommand}"
                         MinWidth="75" />
-                <Button Content="View File"
+                <Button Content="查看文件"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ViewFileCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Archive Revision"
+                <Button Content="归档修订版本"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ArchiveCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Stop"
+                <Button Content="停止"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.StopCommand}"
                         MinWidth="75" />
                 <Separator />
                 <StackPanel Orientation="Horizontal">
-                    <Label Content="Encoding:"
+                    <Label Content="编码："
                             VerticalAlignment="Center"
                             Margin="5,0"></Label>
                     <ComboBox MinWidth="150"
@@ -133,7 +133,7 @@
                     </Grid.ColumnDefinitions>
                     <Label Grid.Row="0" Grid.Column="0"
                            Margin="5"
-                           Content="Regexp:"></Label>
+                           Content="正则表达式："></Label>
                     <TextBox Grid.Row="0" Grid.Column="1"
                              x:Name="textRegexp"
                              PreviewKeyDown="textBox_PreviewKeyDown"
@@ -143,8 +143,8 @@
                             Margin="0,5,0,5"
                             MinWidth="75"
                             Command="{x:Static ui:GrepWindow.SearchCommand}"
-                            Content="Search"></Button>
-                    <Expander Header="Advanced options" Grid.Row="1" Grid.Column="0"
+                            Content="搜索"></Button>
+                    <Expander Header="高级选项" Grid.Row="1" Grid.Column="0"
                               Foreground="{DynamicResource ItemText}"
                               Margin="0,5,0,5"
                               Grid.ColumnSpan="3">
@@ -154,14 +154,14 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,5,50,5">
-                                <CheckBox Content="Follow copies and renames"
+                                <CheckBox Content="跟踪复制和重命名"
                                           Name="checkFollowRenames"
                                           IsChecked="{Binding ElementName=root, Path=IsFollowRenames}"
                                           Margin="3"></CheckBox>
-                                <CheckBox Content="Ignore case"
+                                <CheckBox Content="忽略大小写"
                                           IsChecked="{Binding ElementName=root, Path=IsIgnoreCase}"
                                           Margin="3"></CheckBox>
-                                <CheckBox Content="Show all matching revisions"
+                                <CheckBox Content="显示所有匹配的修订版本"
                                           IsChecked="{Binding ElementName=root, Path=IsShowAllRevisions}"
                                           Margin="3"></CheckBox>
                             </StackPanel>
@@ -176,7 +176,7 @@
                                 </Grid.RowDefinitions>
                                 <Label Grid.Row="0" Grid.Column="0"
                                        Margin="5"
-                                       Content="Includes:"></Label>
+                                       Content="包含："></Label>
                                 <TextBox Grid.Row="0" Grid.Column="1"
                                          Name="textIncludes"
                                          PreviewKeyDown="textBox_PreviewKeyDown"
@@ -184,7 +184,7 @@
                                          Margin="5"></TextBox>
                                 <Label Grid.Row="1" Grid.Column="0"
                                        Margin="5"
-                                       Content="Excludes:"></Label>
+                                       Content="排除："></Label>
                                 <TextBox Grid.Row="1" Grid.Column="1"
                                          Name="textExcludes"
                                          TextChanged="textExcludes_TextChanged"
@@ -210,10 +210,10 @@
                           VirtualizingStackPanel.VirtualizationMode="Recycling">
                     <ListView.View>
                         <GridView x:Name="listLinesGrid">
-                            <GridViewColumn Header="Rev" DisplayMemberBinding="{Binding Rev}" Width="70" />
-                            <GridViewColumn Header="File" DisplayMemberBinding="{Binding File}" Width="270" />
-                            <GridViewColumn Header="Line" DisplayMemberBinding="{Binding Line}" Width="70" />
-                            <GridViewColumn Header="Source" CellTemplate="{StaticResource MatchTemplate}" Width="600" />
+                            <GridViewColumn Header="修订版本" DisplayMemberBinding="{Binding Rev}" Width="70" />
+                            <GridViewColumn Header="文件" DisplayMemberBinding="{Binding File}" Width="270" />
+                            <GridViewColumn Header="行" DisplayMemberBinding="{Binding Line}" Width="70" />
+                            <GridViewColumn Header="源" CellTemplate="{StaticResource MatchTemplate}" Width="600" />
                         </GridView>
                     </ListView.View>
                     <ListView.InputBindings>
@@ -247,13 +247,13 @@
                 <StackPanel Grid.Row="1"
                         DataContext="{Binding Path=SelectedChangeset, ElementName=root, Mode=OneWay}"
                         Orientation="Horizontal" Margin="0, 5, 0, 5">
-                    <Label Content="Changeset:" />
+                    <Label Content="变更集：" />
                     <TextBox Text="{Binding Path=Rev}" IsReadOnly="True" Margin="5, 0" MinWidth="70"/>
                     <Label Content=":" />
                     <TextBox Text="{Binding Path=SHA1}" IsReadOnly="True" Margin="5, 0" MinWidth="120"/>
-                    <Label Content="Author:" />
+                    <Label Content="作者：" />
                     <TextBox Text="{Binding Path=Author}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
-                    <Label Content="Date:" />
+                    <Label Content="日期：" />
                     <TextBox Text="{Binding Path=Date}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
                 </StackPanel>
                 <TextBox Grid.Row="2" Name="textChangeDesc"
@@ -268,7 +268,7 @@
                           Height="5" Background="Transparent" IsTabStop="False"
                           Cursor="SizeNS" HorizontalAlignment="Stretch"
                           VerticalAlignment="Top" />
-            <Expander Grid.Row="2" Name="viewFilesExpander" Header="View Files"
+            <Expander Grid.Row="2" Name="viewFilesExpander" Header="查看文件"
                       Foreground="{DynamicResource ItemText}"
                       Margin="0,5,0,0"
                       Collapsed="viewFilesExpander_Collapsed">
@@ -302,8 +302,8 @@
                         </ListView.ContextMenu>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Header="Status" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
-                                <GridViewColumn Header="File" Width="850"  DisplayMemberBinding="{Binding Path}" />
+                                <GridViewColumn Header="状态" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
+                                <GridViewColumn Header="文件" Width="850"  DisplayMemberBinding="{Binding Path}" />
                             </GridView>
                         </ListView.View>
                         <ListView.Resources>
@@ -325,7 +325,7 @@
                           Collapsed="expanderDiff_Collapsed"
                           x:Name="expanderDiff">
                         <Expander.Header>
-                            <Label Content="Show Diff">
+                            <Label Content="显示差异">
                                 <Label.LayoutTransform>
                                     <RotateTransform Angle="270"></RotateTransform>
                                 </Label.LayoutTransform>

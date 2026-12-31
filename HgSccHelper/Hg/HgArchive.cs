@@ -89,7 +89,7 @@ namespace HgSccHelper
 				case HgArchiveTypes.Zip:		return "zip";
 			}
 
-			throw new ArgumentException("Invalid archive type");
+			throw new ArgumentException("无效的归档类型");
 		}
 
 		//-----------------------------------------------------------------------------
@@ -97,15 +97,15 @@ namespace HgSccHelper
 		{
 			switch (archive_type)
 			{
-				case HgArchiveTypes.Files:		return "A directory full of files (default)";
-				case HgArchiveTypes.Tar:		return "Tar archive, uncompressed";
-				case HgArchiveTypes.TarBzip2:	return "Tar archive, compressed using bzip2";
-				case HgArchiveTypes.Gzip:		return "Tar archive, compressed using gzip";
-				case HgArchiveTypes.Uzip:		return "Zip archive, uncompressed";
-				case HgArchiveTypes.Zip:		return "Zip archive, compressed using deflate";
+				case HgArchiveTypes.Files:		return "包含文件的目录（默认）";
+				case HgArchiveTypes.Tar:		return "Tar 归档（未压缩）";
+				case HgArchiveTypes.TarBzip2:	return "Tar 归档（bzip2 压缩）";
+				case HgArchiveTypes.Gzip:		return "Tar 归档（gzip 压缩）";
+				case HgArchiveTypes.Uzip:		return "Zip 归档（未压缩）";
+				case HgArchiveTypes.Zip:		return "Zip 归档（deflate 压缩）";
 			}
 
-			throw new ArgumentException("Invalid archive type");
+			throw new ArgumentException("无效的归档类型");
 		}
 
 		//-----------------------------------------------------------------------------
@@ -121,7 +121,7 @@ namespace HgSccHelper
 				case HgArchiveTypes.Zip:		return ".zip";
 			}
 
-			throw new ArgumentException("Invalid archive type");
+			throw new ArgumentException("无效的归档类型");
 		}
 	}
 }

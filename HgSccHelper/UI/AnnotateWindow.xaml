@@ -1,7 +1,7 @@
 ﻿<Window x:Class="HgSccHelper.AnnotateWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="AnnotateWindow"
+    Title="文件注释"
     Height="600"
     Width="1026"
     TextOptions.TextFormattingMode="Display"

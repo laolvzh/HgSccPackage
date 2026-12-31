@@ -89,7 +89,7 @@ namespace HgSccHelper.UI
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Bookmarks: '{0}'", WorkingDir);
+			Title = string.Format("书签：'{0}'", WorkingDir);
 
 			bookmark_timer = new DispatcherTimer();
 			bookmark_timer.Interval = TimeSpan.FromMilliseconds(200);
@@ -244,13 +244,13 @@ namespace HgSccHelper.UI
 		{
 			if (String.IsNullOrEmpty(comboBookmarks.Text))
 			{
-				MessageBox.Show("Bookmark name can not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("书签名称不能为空", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (RevDesc == null)
 			{
-				MessageBox.Show("Invalid target revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的目标修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -259,14 +259,14 @@ namespace HgSccHelper.UI
 			var hg_bookmarks = new HgBookmarks();
 			if (!hg_bookmarks.Add(WorkingDir, bookmark_name, RevDesc.SHA1))
 			{
-				var msg = String.Format("An error occured while adding bookmark '{0}'", bookmark_name);
+				var msg = String.Format("添加书签“{0}”时发生错误", bookmark_name);
 				msg += "\nMake sure that bookmarks extension is enabled in your Mercurial.ini configuration file.";
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 			else
 			{
-				var msg = String.Format("Bookmark '{0}' has been added", bookmark_name);
-				MessageBox.Show(msg, "Information", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+				var msg = String.Format("书签“{0}”已添加", bookmark_name);
+				MessageBox.Show(msg, "信息", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 			}
 
 			UpdateContext.IsBookmarksChanged = true;
@@ -296,19 +296,19 @@ namespace HgSccHelper.UI
 		{
 			if (String.IsNullOrEmpty(comboBookmarks.Text))
 			{
-				MessageBox.Show("Bookmark name can not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("书签名称不能为空", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (BookmarkDesc == null)
 			{
-				MessageBox.Show("Bookmark with that name is not exist", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("不存在该名称的书签", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (RevDesc == null)
 			{
-				MessageBox.Show("Invalid target revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的目标修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -318,13 +318,13 @@ namespace HgSccHelper.UI
 			if (	!hg_bookmarks.Remove(WorkingDir, bookmark_name)
 				||	!hg_bookmarks.Add(WorkingDir, bookmark_name, RevDesc.SHA1))
 			{
-				var msg = String.Format("An error occured while moving bookmark '{0}'", bookmark_name);
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				var msg = String.Format("移动书签“{0}”时发生错误", bookmark_name);
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 			else
 			{
-				var msg = String.Format("Bookmark '{0}' has been moved", bookmark_name);
-				MessageBox.Show(msg, "Information", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+				var msg = String.Format("书签“{0}”已移动", bookmark_name);
+				MessageBox.Show(msg, "信息", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
 			}
 
@@ -340,13 +340,13 @@ namespace HgSccHelper.UI
 		{
 			if (String.IsNullOrEmpty(comboBookmarks.Text))
 			{
-				MessageBox.Show("Bookmark name can not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("书签名称不能为空", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (BookmarkDesc == null)
 			{
-				MessageBox.Show("Bookmark with that name is not exist", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("不存在该名称的书签", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -355,13 +355,13 @@ namespace HgSccHelper.UI
 			var hg_bookmarks = new HgBookmarks();
 			if (!hg_bookmarks.Remove(WorkingDir, bookmark_name))
 			{
-				var msg = String.Format("An error occured while removing bookmark '{0}'", bookmark_name);
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				var msg = String.Format("移除书签“{0}”时发生错误", bookmark_name);
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 			else
 			{
-				var msg = String.Format("Bookmark '{0}' has been removed", bookmark_name);
-				MessageBox.Show(msg, "Information", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+				var msg = String.Format("书签“{0}”已移除", bookmark_name);
+				MessageBox.Show(msg, "信息", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
 			}
 

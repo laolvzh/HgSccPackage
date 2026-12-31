@@ -7,7 +7,7 @@
         TextOptions.TextFormattingMode="Display"
         Loaded="root_Loaded"
         Closing="root_Closing"
-        Title="SynchronizeSettingsWindow" Height="348" Width="785">
+        Title="同步设置" Height="348" Width="785">
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:SynchronizeSettingsWindow.AddCommand}"
                         CanExecute="Add_CanExecute"
@@ -40,21 +40,21 @@
         </Grid.RowDefinitions>
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Add"
+                <Button Content="添加"
                         Margin="5,2,0,2"
                         Command="{x:Static local:SynchronizeSettingsWindow.AddCommand}"
                         MinWidth="75" />
-                <Button Content="Edit"
+                <Button Content="编辑"
                         Margin="5,2,0,2"
                         Command="{x:Static local:SynchronizeSettingsWindow.EditCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Remove"
+                <Button Content="移除"
                         Margin="5,2,0,2"
                         Command="{x:Static local:SynchronizeSettingsWindow.RemoveCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Set as default"
+                <Button Content="设为默认"
                         Margin="5,2,0,2"
                         Padding="10,2"
                         Command="{x:Static local:SynchronizeSettingsWindow.SetAsDefaultCommand}"
@@ -71,8 +71,8 @@
                   VerticalAlignment="Stretch" Grid.Row="0" SelectionMode="Single">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Alias" DisplayMemberBinding="{Binding Alias}" Width="150" />
-                        <GridViewColumn Header="Path" DisplayMemberBinding="{Binding PathView}" Width="600" />
+                        <GridViewColumn Header="别名" DisplayMemberBinding="{Binding Alias}" Width="150" />
+                        <GridViewColumn Header="路径" DisplayMemberBinding="{Binding PathView}" Width="600" />
                     </GridView>
                 </ListView.View>
                 <ListView.InputBindings>
@@ -107,10 +107,10 @@
                 </ListView.Resources>
             </ListView>
             <StackPanel Grid.Row="1" HorizontalAlignment="Right" Name="stackPanel1" VerticalAlignment="Stretch" Orientation="Horizontal">
-                <Button Content="Save" Height="23" Width="75"
+                <Button Content="保存" Height="23" Width="75"
                         Name="btnSave" IsDefault="True"
                         Margin="5" Click="btnSave_Click" />
-                <Button Content="Cancel" Height="23" Width="75"
+                <Button Content="取消" Height="23" Width="75"
                         Name="btnCancel" IsCancel="True"
                         Margin="0,5,5,5" Click="btnCancel_Click" />
             </StackPanel>

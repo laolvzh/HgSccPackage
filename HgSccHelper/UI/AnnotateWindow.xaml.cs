@@ -48,7 +48,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Annotate: '{0}'", FileName);
+			Title = string.Format("文件注释：'{0}'", FileName);
 			annotateControl1.WorkingDir = WorkingDir;
 			annotateControl1.FileName = FileName;
 			annotateControl1.Rev = Rev;

@@ -50,7 +50,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("ChangeLog: '{0}'", WorkingDir);
+			Title = string.Format("变更日志：'{0}'", WorkingDir);
 			revLogControl1.WorkingDir = WorkingDir;
 
 			revLogControl1.GraphViewGrid.LoadCfg(RevLogWindow.CfgPath, "GraphViewGrid");

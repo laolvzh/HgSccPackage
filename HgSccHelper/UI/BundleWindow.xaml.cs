@@ -125,7 +125,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Bundle: '{0}'", WorkingDir);
+			Title = string.Format("打包：'{0}'", WorkingDir);
 
 			timer = new DispatcherTimer();
 			timer.Interval = TimeSpan.FromMilliseconds(200);
@@ -253,7 +253,7 @@ namespace HgSccHelper
 
 			Target = HgClient.GetRevisionDesc(revision);
 			if (Target == null)
-				targetDesc.Text = "Invalid Revision";
+				targetDesc.Text = "无效的修订版本";
 			else
 				targetDesc.Text = Target.GetDescription();
 
@@ -307,7 +307,7 @@ namespace HgSccHelper
 
 			Base = HgClient.GetRevisionDesc(revision);
 			if (Base == null)
-				baseDesc.Text = "Invalid Revision";
+				baseDesc.Text = "无效的修订版本";
 			else
 				baseDesc.Text = Base.GetDescription();
 
@@ -342,7 +342,7 @@ namespace HgSccHelper
 				var hg_bundle = new HgBundle();
 				if (!hg_bundle.BundleAll(WorkingDir, DestinationPath.Quote()))
 				{
-					MessageBox.Show("An error occured while bundle", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("打包时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 			}
@@ -350,25 +350,25 @@ namespace HgSccHelper
 			{
 				if (Target == null)
 				{
-					MessageBox.Show("Invalid target revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("无效的目标修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 
 				if (Base == null)
 				{
-					MessageBox.Show("Invalid base revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("无效的基准修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 
 				var hg_bundle = new HgBundle();
 				if (!hg_bundle.Bundle(WorkingDir, Base.SHA1, Target.SHA1, DestinationPath.Quote()))
 				{
-					MessageBox.Show("An error occured while bundle", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("打包时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 			}
 
-			MessageBox.Show("Bundle was successfull", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+			MessageBox.Show("打包成功", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 			Close();
 		}
 
@@ -411,8 +411,8 @@ namespace HgSccHelper
 			dlg.CheckPathExists = false;
 			dlg.CheckFileExists = false;
 			dlg.FileName = DestinationPath;
-			dlg.Filter = String.Format("{0}|*{1}", "Mercurial bundle files (*.hg)", ".hg");
-			dlg.Title = "Browse for Destination Path...";
+			dlg.Filter = String.Format("{0}|*{1}", "Mercurial 包文件 (*.hg)", ".hg");
+			dlg.Title = "浏览目标路径...";
 			dlg.RestoreDirectory = true;
 
 			var result = dlg.ShowDialog(this);

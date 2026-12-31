@@ -39,19 +39,19 @@ namespace HgSccHelper.Kiln
 		private KilnRepoListItem pending_new_repo;
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand NewProjectCommand = new RoutedUICommand("New project",
+		public static RoutedUICommand NewProjectCommand = new RoutedUICommand("新建项目",
 			"NewProject", typeof(RepositoriesWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand NewGroupCommand = new RoutedUICommand("New group",
+		public static RoutedUICommand NewGroupCommand = new RoutedUICommand("新建组",
 			"NewGroup", typeof(RepositoriesWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand NewRepositoryCommand = new RoutedUICommand("New remote repository",
+		public static RoutedUICommand NewRepositoryCommand = new RoutedUICommand("新建远程仓库",
 			"NewRepository", typeof(RepositoriesWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DeleteRepositoryCommand = new RoutedUICommand("Delete remote repository",
+		public static RoutedUICommand DeleteRepositoryCommand = new RoutedUICommand("删除远程仓库",
 			"DeleteRepository", typeof(RepositoriesWindow));
 
 		public const string CfgPath = @"Kiln\GUI\RepositoriesWindow";
@@ -84,7 +84,7 @@ namespace HgSccHelper.Kiln
 			if (repo == null)
 			{
 				timer.Stop();
-				MessageBox.Show("Unable to update repository status", "Error",
+				MessageBox.Show("无法更新仓库状态", "错误",
 				                MessageBoxButton.OK, MessageBoxImage.Error);
 
 				return;
@@ -158,13 +158,13 @@ namespace HgSccHelper.Kiln
 			{
 				if (item.Repo.sStatus == "new")
 				{
-					MessageBox.Show("The repository is not yet created.\nPlease wait.\n",
-				                "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+					MessageBox.Show("仓库尚未创建。\n请稍候。\n",
+				                "警告", MessageBoxButton.OK, MessageBoxImage.Warning);
 				}
 				else
 				{
-					MessageBox.Show("The repository have '" + item.Repo.sStatus + "' status",
-								"Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+					MessageBox.Show("仓库状态为“" + item.Repo.sStatus + "”",
+								"警告", MessageBoxButton.OK, MessageBoxImage.Warning);
 				}
 
 				return;
@@ -220,7 +220,7 @@ namespace HgSccHelper.Kiln
 
 				if (new_project == null)
 				{
-					MessageBox.Show("An error occured while creating new project", "Error",
+					MessageBox.Show("创建新项目时发生错误", "错误",
 									MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
@@ -251,7 +251,7 @@ namespace HgSccHelper.Kiln
 
 				if (new_group == null)
 				{
-					MessageBox.Show("An error occured while creating new group", "Error",
+					MessageBox.Show("创建新组时发生错误", "错误",
 									MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
@@ -295,7 +295,7 @@ namespace HgSccHelper.Kiln
 
 				if (new_repo == null)
 				{
-					MessageBox.Show("An error occured while creating new repository", "Error",
+					MessageBox.Show("创建仓库时发生错误", "错误",
 									MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
@@ -343,21 +343,21 @@ namespace HgSccHelper.Kiln
 			var selected_item = (KilnRepoListItem)listRepos.SelectedItem;
 			var repo = selected_item.Repo;
 
-			var msg = String.Format("Are you sure to delete remote repository '{0}' ?", repo.sName);
+			var msg = String.Format("确定要删除远程仓库“{0}”吗？", repo.sName);
 
-			var result = MessageBox.Show(msg, "Question", MessageBoxButton.OKCancel,
+			var result = MessageBox.Show(msg, "询问", MessageBoxButton.OKCancel,
 			                             MessageBoxImage.Question);
 
 			if (result == MessageBoxResult.OK)
 			{
 				if (!Session.Instance.DeleteRepository(repo.ixRepo))
 				{
-					MessageBox.Show("An error occured while deleting a repository", "Error",
+					MessageBox.Show("删除仓库时发生错误", "错误",
 					                MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
-					MessageBox.Show(String.Format("Repository '{0}' has deleted", repo.sName), "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+					MessageBox.Show(String.Format("仓库“{0}”已删除", repo.sName), "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 					int idx = listRepos.SelectedIndex;
 					repositories.Remove(selected_item);
 

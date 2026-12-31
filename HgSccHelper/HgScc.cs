@@ -398,7 +398,7 @@ namespace HgSccHelper
 
 						if (!is_different)
 						{
-							System.Windows.Forms.MessageBox.Show("File: " + filename + " is up to date", "Diff");
+							System.Windows.Forms.MessageBox.Show("文件：" + filename + " 已是最新", "比较");
 							return SccErrors.Ok;
 						}
 

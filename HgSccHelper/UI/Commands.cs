@@ -21,71 +21,71 @@ namespace HgSccHelper.UI
 	static class Commands
 	{
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand AnnotateCommand = new RoutedUICommand("Annotate",
+		public static RoutedUICommand AnnotateCommand = new RoutedUICommand("文件注释",
 			"Annotate", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ArchiveCommand = new RoutedUICommand("Archive",
+		public static RoutedUICommand ArchiveCommand = new RoutedUICommand("归档",
 			"Archive", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand BundleCommand = new RoutedUICommand("Bundle",
+		public static RoutedUICommand BundleCommand = new RoutedUICommand("打包",
 			"Bundle", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand CloneCommand = new RoutedUICommand("Clone",
+		public static RoutedUICommand CloneCommand = new RoutedUICommand("克隆",
 			"Clone", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand FileHistoryCommand = new RoutedUICommand("File History",
+		public static RoutedUICommand FileHistoryCommand = new RoutedUICommand("文件历史",
 			"FileHistory", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DiffParent1Command = new RoutedUICommand("Diff Parent 1",
+		public static RoutedUICommand DiffParent1Command = new RoutedUICommand("与父版本 1 比较",
 			"DiffParent1", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DiffParent2Command = new RoutedUICommand("Diff Parent 2",
+		public static RoutedUICommand DiffParent2Command = new RoutedUICommand("与父版本 2 比较",
 			"DiffParent2", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DiffPreviousCommand = new RoutedUICommand("Diff Previous",
+		public static RoutedUICommand DiffPreviousCommand = new RoutedUICommand("与上一版本比较",
 			"DiffPrevious", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DiffTwoRevisionsCommand = new RoutedUICommand("Diff Two Revisions",
+		public static RoutedUICommand DiffTwoRevisionsCommand = new RoutedUICommand("比较两个修订版本",
 			"DiffTwoRevisions", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand GrepCommand = new RoutedUICommand("Grep",
+		public static RoutedUICommand GrepCommand = new RoutedUICommand("搜索",
 			"Grep", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand MergeCommand = new RoutedUICommand("Merge",
+		public static RoutedUICommand MergeCommand = new RoutedUICommand("合并",
 			"Merge", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand StopCommand = new RoutedUICommand("Stop",
+		public static RoutedUICommand StopCommand = new RoutedUICommand("停止",
 			"Stop", typeof(CloneWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand TagsCommand = new RoutedUICommand("Add/Remove Tag",
+		public static RoutedUICommand TagsCommand = new RoutedUICommand("添加/移除标签",
 			"Tags", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand BookmarksCommand = new RoutedUICommand("Bookmarks",
+		public static RoutedUICommand BookmarksCommand = new RoutedUICommand("书签",
 			"Bookmarks", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand RebaseCommand = new RoutedUICommand("Rebase",
+		public static RoutedUICommand RebaseCommand = new RoutedUICommand("变基",
 			"Rebase", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand UpdateCommand = new RoutedUICommand("Update to Revision",
+		public static RoutedUICommand UpdateCommand = new RoutedUICommand("更新到修订版本",
 			"Update", typeof(Commands));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ViewFileCommand = new RoutedUICommand("View File",
+		public static RoutedUICommand ViewFileCommand = new RoutedUICommand("查看文件",
 			"ViewFile", typeof(Commands));
 	}
 }

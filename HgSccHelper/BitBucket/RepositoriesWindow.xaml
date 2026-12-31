@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:BitBucket="clr-namespace:HgSccHelper.BitBucket"
         xmlns:converters="clr-namespace:HgSccHelper.UI.Converters"
-        Title="BitBucket repositories"
+        Title="BitBucket 仓库"
         WindowStartupLocation="CenterScreen"
         TextOptions.TextFormattingMode="Display"
         Loaded="Window_Loaded"
@@ -37,9 +37,9 @@
                   Margin="5">
             <ListView.View>
                 <GridView x:Name="listReposGrid">
-                    <GridViewColumn Header="Name" Width="170" DisplayMemberBinding="{Binding Name}" />
-                    <GridViewColumn Header="Owner" Width="150" DisplayMemberBinding="{Binding Owner}" />
-                    <GridViewColumn Header="Desc" Width="700" DisplayMemberBinding="{Binding Description, Converter={StaticResource OneLineConverter}}" />
+                    <GridViewColumn Header="名称" Width="170" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="所有者" Width="150" DisplayMemberBinding="{Binding Owner}" />
+                    <GridViewColumn Header="说明" Width="700" DisplayMemberBinding="{Binding Description, Converter={StaticResource OneLineConverter}}" />
                 </GridView>
             </ListView.View>
         </ListView>
@@ -47,22 +47,22 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
             <Button Command="{x:Static BitBucket:RepositoriesWindow.NewRepositoryCommand}"
-                    Content="New"
-                    ToolTip="Create new remote repository"
+                    Content="新建"
+                    ToolTip="创建新的远程仓库"
                     MinHeight="23"
                     Margin="5"
                     MinWidth="75">
             </Button>
             <Button Command="{x:Static BitBucket:RepositoriesWindow.DeleteRepositoryCommand}"
-                    Content="Delete"
-                    ToolTip="Delete selected remote repository"
+                    Content="删除"
+                    ToolTip="删除选中的远程仓库"
                     MinHeight="23"
                     Margin="0,5,5,5"
                     MinWidth="75">
             </Button>
         </StackPanel>
         <StackPanel Grid.Row="2">
-            <Label Content="Selected repository:"
+            <Label Content="选中的仓库："
                    Margin="5,5,5,0"></Label>
             <TextBox Margin="5"
                      x:Name="textSelectedRepo"
@@ -72,14 +72,14 @@
         <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">            
-            <Button Content="Select"
+            <Button Content="选择"
                     x:Name="btnSelect"
                     Click="Select_Click"
                     MinHeight="23"
                     Margin="5"
                     MinWidth="75">                
             </Button>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     IsCancel="True"
                     MinHeight="23"
                     Margin="0,5,5,5"

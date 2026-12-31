@@ -60,7 +60,7 @@ namespace HgSccHelper.UI
 			DependencyProperty.Register("IsShowAllRevisions", typeof(bool), typeof(GrepWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand SearchCommand = new RoutedUICommand("Search",
+		public static RoutedUICommand SearchCommand = new RoutedUICommand("搜索",
 			"Search", typeof(GrepWindow));
 
 		//------------------------------------------------------------------
@@ -200,7 +200,7 @@ namespace HgSccHelper.UI
 			string encoding_name;
 			Cfg.Get(GrepWindow.CfgPath, "encoding", out encoding_name, encodings[0].Name);
 
-			Title = string.Format("Grep: '{0}'", WorkingDir);
+			Title = string.Format("正则搜索：'{0}'", WorkingDir);
 
 			int diff_width;
 			Cfg.Get(CfgPath, DiffColorizerControl.DiffWidth, out diff_width, DiffColorizerControl.DefaultWidth);

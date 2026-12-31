@@ -31,11 +31,11 @@ namespace HgSccHelper.BitBucket
 		public Uri RepositoryUri { get; private set; }
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand NewRepositoryCommand = new RoutedUICommand("New remote repository",
+		public static RoutedUICommand NewRepositoryCommand = new RoutedUICommand("新建远程仓库",
 			"NewRepository", typeof(RepositoriesWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand DeleteRepositoryCommand = new RoutedUICommand("Delete remote repository",
+		public static RoutedUICommand DeleteRepositoryCommand = new RoutedUICommand("删除远程仓库",
 			"DeleteRepository", typeof(RepositoriesWindow));
 
 		public const string CfgPath = @"BitBucket\GUI\RepositoriesWindow";
@@ -116,7 +116,7 @@ namespace HgSccHelper.BitBucket
 
 				if (new_repo == null)
 				{
-					MessageBox.Show("An error occured while creating new repository", "Error",
+					MessageBox.Show("创建仓库时发生错误", "错误",
 					                MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
@@ -138,21 +138,21 @@ namespace HgSccHelper.BitBucket
 		{
 			var repo = (BitBucketRepo)listRepos.SelectedItem;
 			var msg = String.Format(
-				"Are you sure to delete remote repository '{0}' ?", repo.Name);
+				"确定要删除远程仓库“{0}”吗？", repo.Name);
 
-			var result = MessageBox.Show(msg, "Question", MessageBoxButton.OKCancel,
+			var result = MessageBox.Show(msg, "询问", MessageBoxButton.OKCancel,
 			                             MessageBoxImage.Question);
 
 			if (result == MessageBoxResult.OK)
 			{
 				if (!Util.DeleteRepository(Credentials.Instance.Username, Credentials.Instance.Password, repo.Slug))
 				{
-					MessageBox.Show("An error occured while deleting a repository", "Error",
+					MessageBox.Show("删除仓库时发生错误", "错误",
 					                MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
-					MessageBox.Show(String.Format("Repository '{0}' has deleted", repo.Name), "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+					MessageBox.Show(String.Format("仓库“{0}”已删除", repo.Name), "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 					int idx = listRepos.SelectedIndex;
 					repositories.Remove(repo);
 

@@ -83,7 +83,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Update: '{0}'", WorkingDir);
+			Title = string.Format("更新：'{0}'", WorkingDir);
 
 			timer = new DispatcherTimer();
 			timer.Interval = TimeSpan.FromMilliseconds(200);
@@ -238,7 +238,7 @@ namespace HgSccHelper
 		{
 			if (Target == null)
 			{
-				MessageBox.Show("Invalid revision");
+				MessageBox.Show("无效的修订版本");
 				return;
 			}
 
@@ -255,7 +255,7 @@ namespace HgSccHelper
 				{
 					if (!HgClient.Update(rev, HgUpdateOptions.Check))
 					{
-						MessageBox.Show("An error occured while update", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						MessageBox.Show("更新时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 						return;
 					}
 
@@ -266,8 +266,8 @@ namespace HgSccHelper
 				}
 				catch (HgUncommitedChangesException)
 				{
-					var result = MessageBox.Show("There are uncommited changed.\nAre you sure to discard them ?",
-						"Warning", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+					var result = MessageBox.Show("存在未提交的更改。\n确定要放弃这些更改吗？",
+						"警告", MessageBoxButton.OKCancel, MessageBoxImage.Question);
 
 					if (result != MessageBoxResult.OK)
 						return;
@@ -278,7 +278,7 @@ namespace HgSccHelper
 
 			if (!HgClient.Update(rev, HgUpdateOptions.Clean))
 			{
-				MessageBox.Show("An error occured while update", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("更新时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 

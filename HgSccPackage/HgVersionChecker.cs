@@ -25,11 +25,11 @@ namespace HgSccPackage
 
 			if (found_version == null)
 			{
-				var msg = "HgSccPackage is unable to check a mercurial client version.\n" +
-				"You must have a mercurial client (hg.exe) v" + required_version + " or higher installed.\n" + 
-				"You can get it from mercurial.selenic.com.";
+				var msg = "HgSccPackage 无法检查 Mercurial 客户端版本。\n" +
+				"必须安装 Mercurial 客户端 (hg.exe) v" + required_version + " or higher installed.\n" + 
+				"可从 mercurial.selenic.com 获取。";
 
-				MessageBox.Show(msg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show(msg, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return false;
 			}
 
@@ -46,12 +46,12 @@ namespace HgSccPackage
 
 				if (ver.CompareTo(required_version) < 0)
 				{
-					var msg = "You have mercurial v" + ver
+					var msg = "当前 Mercurial 版本为 v" + ver
 							  + " installed, but HgSccPackage requires mercurial v"
 							  + required_version + " or higher installed.\n"
-							  + "Do you want to use this mercurial client anyway (not recommended) ?";
+							  + "是否仍要使用此 Mercurial 客户端？（不推荐）";
 
-					var result = MessageBox.Show(msg, "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+					var result = MessageBox.Show(msg, "询问", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 					if (result != DialogResult.Yes)
 						return false;
 				}

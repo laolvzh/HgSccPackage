@@ -34,19 +34,19 @@ namespace HgSccHelper
 	public partial class SynchronizeSettingsWindow : Window
 	{
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand AddCommand = new RoutedUICommand("Add",
+		public static RoutedUICommand AddCommand = new RoutedUICommand("添加",
 			"Add", typeof(SynchronizeSettingsWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand EditCommand = new RoutedUICommand("Edit",
+		public static RoutedUICommand EditCommand = new RoutedUICommand("编辑",
 			"Edit", typeof(SynchronizeSettingsWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand RemoveCommand = new RoutedUICommand("Remove",
+		public static RoutedUICommand RemoveCommand = new RoutedUICommand("移除",
 			"Remove", typeof(SynchronizeSettingsWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand SetAsDefaultCommand = new RoutedUICommand("Set as default",
+		public static RoutedUICommand SetAsDefaultCommand = new RoutedUICommand("设为默认",
 			"SetAsDefault", typeof(SynchronizeSettingsWindow));
 
 		const string paths_section = "paths";
@@ -223,10 +223,10 @@ namespace HgSccHelper
 					}
 					else
 					{
-						var msg = String.Format("The path with alias = '{0}' is allready exists.\nAre you sure to override it ?",
+						var msg = String.Format("别名为“{0}”的路径已存在。\n确定要覆盖它吗？",
 							new_path.Alias);
 
-						var result = MessageBox.Show(msg, "Warning", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+						var result = MessageBox.Show(msg, "警告", MessageBoxButton.OKCancel, MessageBoxImage.Question);
 						if (result == MessageBoxResult.OK)
 						{
 							if (String.IsNullOrEmpty(prev_alias))
@@ -243,7 +243,7 @@ namespace HgSccHelper
 		//-----------------------------------------------------------------------------
 		private void root_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Synchronize Settings: '{0}'", WorkingDir);
+			Title = string.Format("同步设置：'{0}'", WorkingDir);
 
 			hg_paths = new HgPaths(WorkingDir);
 
@@ -311,10 +311,10 @@ namespace HgSccHelper
 			var default_idx = GetPathIndex(default_alias);
 			if (default_idx != -1)
 			{
-				var msg = String.Format("The path with alias = '{0}' is allready exists.\nAre you sure to override it ?",
+				var msg = String.Format("别名为“{0}”的路径已存在。\n确定要覆盖它吗？",
 					default_alias);
 
-				var result = MessageBox.Show(msg, "Warning", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+				var result = MessageBox.Show(msg, "警告", MessageBoxButton.OKCancel, MessageBoxImage.Question);
 				if (result != MessageBoxResult.OK)
 					return;
 			}

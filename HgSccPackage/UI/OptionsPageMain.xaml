@@ -3,11 +3,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <StackPanel>
-            <CheckBox Content="Use Scc bindings in projects and solution"
+            <CheckBox Content="在项目和解决方案中使用源代码管理绑定"
                       x:Name="checkUseSccBindings"
                       Margin="5,5,5,0">                
             </CheckBox>
-            <CheckBox Content="Check projects for mercurial repository if solution is not controlled"
+            <CheckBox Content="若解决方案未受源代码管理，则检查项目是否位于 Mercurial 仓库中"
                       x:Name="checkProjectsForRepository"
                       Margin="5,5,5,0">
             </CheckBox>

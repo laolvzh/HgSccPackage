@@ -51,7 +51,7 @@ namespace HgSccPackage.UI
 		//-----------------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = "Select a solution to open";
+			Title = "选择要打开的解决方案";
 
 			if (Solutions == null || Solutions.Count == 0)
 			{

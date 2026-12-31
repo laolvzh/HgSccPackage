@@ -1,7 +1,7 @@
 ﻿<Window x:Class="HgSccHelper.BitBucket.NewRepositoryWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Create repository on BitBucket"
+        Title="在 BitBucket 上创建仓库"
         Height="Auto"
         Loaded="Window_Loaded"        
         WindowStartupLocation="CenterScreen"
@@ -10,7 +10,7 @@
         Width="400">
     <Grid>
         <StackPanel>
-            <Label Content="Enter repository name:"
+            <Label Content="输入仓库名称："
                    Margin="5,5,5,0">                
             </Label>
             <TextBox x:Name="textRepositoryName"
@@ -20,18 +20,18 @@
             <CheckBox x:Name="checkIsPrivate"
                       Margin="5"
                       IsChecked="{Binding Path=IsPrivate}"
-                      Content="Private repository">                
+                      Content="私有仓库">                
             </CheckBox>
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Right">
-                <Button Content="OK"
+                <Button Content="确定"
                         IsDefault="True"
                         Click="Button_Click"
                         MinWidth="75"
                         MinHeight="25"
                         Margin="5,5,0,5">
                 </Button>
-                <Button Content="Cancel"
+                <Button Content="取消"
                         IsCancel="True"
                         MinWidth="75"
                         MinHeight="25"

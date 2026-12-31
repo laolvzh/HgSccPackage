@@ -117,58 +117,58 @@
         </Grid.RowDefinitions>
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Diff Previous"
+                <Button Content="与上一版本比较"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.DiffPreviousCommand}"
                         MinWidth="75" />
-                <Button Content="File History"
+                <Button Content="文件历史"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.FileHistoryCommand}"
                         MinWidth="75" />
-                <Button Content="Annotate"
+                <Button Content="文件注释"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.AnnotateCommand}"
                         MinWidth="75" />
-                <Button Content="Grep"
+                <Button Content="搜索"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.GrepCommand}"
                         MinWidth="75" />
-                <Button Content="View File"
+                <Button Content="查看文件"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ViewFileCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Update to Revision"
+                <Button Content="更新到修订版本"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.UpdateCommand}"
                         MinWidth="75" />
-                <Button Content="Add/Remove Tag"
+                <Button Content="添加/移除标签"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.TagsCommand}"
                         MinWidth="75" />
-                <Button Content="Bookmarks"
+                <Button Content="书签"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.BookmarksCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Merge"
+                <Button Content="合并"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.MergeCommand}"
                         MinWidth="75" />
-                <Button Content="Rebase"
+                <Button Content="变基"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.RebaseCommand}"
                         MinWidth="75" />
-                <Button Content="Archive"
+                <Button Content="归档"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ArchiveCommand}"
                         MinWidth="75" />
-                <Button Content="Bundle"
+                <Button Content="打包"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.BundleCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Show Filter"
+                <Button Content="显示筛选器"
                         Margin="5,2,0,2"
                         Command="{x:Static local:RevLogControl.ShowFilterCommand}"
                         MinWidth="75" />
@@ -181,7 +181,7 @@
                 <ColumnDefinition Width="*"></ColumnDefinition>
                 <ColumnDefinition Width="Auto"></ColumnDefinition>
             </Grid.ColumnDefinitions>
-            <Label Grid.Column="0" Content="Filter by revset:"
+            <Label Grid.Column="0" Content="按修订集筛选："
                    VerticalAlignment="Center"
                    Margin="5,0"></Label>
             <TextBox Grid.Column="1" x:Name="textRevSet" VerticalAlignment="Center"
@@ -191,7 +191,7 @@
                     <KeyBinding Key="Enter" Command="{x:Static local:RevLogControl.FilterByRevsetCommand}" />
                 </TextBox.InputBindings>
             </TextBox>
-            <Button Grid.Column="2" Content="Apply"
+            <Button Grid.Column="2" Content="应用"
                     Padding="8,0"
                     MinHeight="23"
                     Margin="0,5,5,0"
@@ -245,17 +245,17 @@
                 </ListView.ContextMenu>
                 <ListView.View>
                     <GridView x:Name="graphViewGrid">
-                        <GridViewColumn Header="Rev" Width="70" DisplayMemberBinding="{Binding Current.ChangeDesc.Rev}" />
-                        <GridViewColumn Header="Desc" Width="450" CellTemplate="{StaticResource RevLogCellTemplateDesc}"/>
-                        <!--<GridViewColumn Header="Desc" Width="250" DisplayMemberBinding="{Binding Current.ChangeDesc.OneLineDesc}" />-->
-                        <GridViewColumn Header="Author" Width="250" DisplayMemberBinding="{Binding Current.ChangeDesc.Author}" />
-                        <GridViewColumn Header="Date" Width="150" DisplayMemberBinding="{Binding Current.ChangeDesc.Date}" />
+                        <GridViewColumn Header="修订版本" Width="70" DisplayMemberBinding="{Binding Current.ChangeDesc.Rev}" />
+                        <GridViewColumn Header="说明" Width="450" CellTemplate="{StaticResource RevLogCellTemplateDesc}"/>
+                        <!--<GridViewColumn Header="说明" Width="250" DisplayMemberBinding="{Binding Current.ChangeDesc.OneLineDesc}" />-->
+                        <GridViewColumn Header="作者" Width="250" DisplayMemberBinding="{Binding Current.ChangeDesc.Author}" />
+                        <GridViewColumn Header="日期" Width="150" DisplayMemberBinding="{Binding Current.ChangeDesc.Date}" />
                     </GridView>
                 </ListView.View>
             </ListView>
             <StackPanel Grid.Row="0"
                     Grid.Column="1" VerticalAlignment="Top">
-                <Button Content="Stop"
+                <Button Content="停止"
                     Command="{x:Static ui:Commands.StopCommand}"
                     Margin="5,0,0,0" Padding="5, 0" Focusable="False" IsTabStop="False">
                 </Button>
@@ -266,11 +266,11 @@
                     Command="{x:Static local:RevLogControl.ReadNextCommand}"
                     Margin="5,5,0,0" Padding="5, 0" Focusable="False" IsTabStop="False">
                 </Button>
-                <Button Content="All"
+                <Button Content="全部"
                     Command="{x:Static local:RevLogControl.ReadAllCommand}"
                     Margin="5,5,0,0" Padding="5, 0" Focusable="False" IsTabStop="False">
                 </Button>
-                <Button Content="Reload"
+                <Button Content="重新加载"
                     Command="{x:Static local:RevLogControl.ReloadCommand}"
                     Margin="5,5,0,5" Padding="5, 0" Focusable="False" IsTabStop="False">
                 </Button>
@@ -282,13 +282,13 @@
             <StackPanel Grid.Row="1" Grid.ColumnSpan="2"
                         Orientation="Horizontal" Margin="0, 0, 0, 5"
                         DataContext="{Binding Path=SelectedItem.Current.ChangeDesc, ElementName=graphView, Mode=OneWay}">
-                <Label Content="Changeset:" />
+                <Label Content="变更集：" />
                 <TextBox Text="{Binding Path=Rev}" IsReadOnly="True" Margin="5, 0" MinWidth="70"/>
                 <Label Content=":" />
                 <TextBox Text="{Binding Path=SHA1}" IsReadOnly="True" Margin="5, 0" MinWidth="120"/>
-                <Label Content="Author:" />
+                <Label Content="作者：" />
                 <TextBox Text="{Binding Path=Author}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
-                <Label Content="Date:" />
+                <Label Content="日期：" />
                 <TextBox Text="{Binding Path=Date}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
             </StackPanel>
             <TextBox Name="textChangeDesc"
@@ -360,8 +360,8 @@
                                 </ListView.ContextMenu>
                                 <ListView.View>
                                     <GridView>
-                                        <GridViewColumn Header="Status" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
-                                        <GridViewColumn Header="File" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
+                                        <GridViewColumn Header="状态" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
+                                        <GridViewColumn Header="文件" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
                                     </GridView>
                                 </ListView.View>
                                 <ListView.Resources>
@@ -386,7 +386,7 @@
                           Collapsed="expanderDiff_Collapsed"
                           x:Name="expanderDiff">
                     <Expander.Header>
-                        <Label Content="Show Diff">
+                        <Label Content="显示差异">
                             <Label.LayoutTransform>
                                 <RotateTransform Angle="270"></RotateTransform>
                             </Label.LayoutTransform>

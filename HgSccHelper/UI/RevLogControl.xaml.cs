@@ -42,24 +42,24 @@ namespace HgSccHelper
 		const int BatchSize = 500;
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ReadNextCommand = new RoutedUICommand("Read Next",
+		public static RoutedUICommand ReadNextCommand = new RoutedUICommand("读取下一条",
 			"ReadNext", typeof(RevLogControl));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ReadAllCommand = new RoutedUICommand("Read All",
+		public static RoutedUICommand ReadAllCommand = new RoutedUICommand("读取全部",
 			"ReadAll", typeof(RevLogControl));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand ReloadCommand = new RoutedUICommand("Reload",
+		public static RoutedUICommand ReloadCommand = new RoutedUICommand("重新加载",
 			"Reload", typeof(RevLogControl),  new InputGestureCollection(
 				new[] { new KeyGesture(Key.F5) }));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand FilterByRevsetCommand = new RoutedUICommand("Filter by Revset",
+		public static RoutedUICommand FilterByRevsetCommand = new RoutedUICommand("按修订集筛选",
 			"FilterByRevset", typeof(RevLogControl));
 
         //-----------------------------------------------------------------------------
-        public static RoutedUICommand ShowFilterCommand = new RoutedUICommand("Show Revset Filter",
+        public static RoutedUICommand ShowFilterCommand = new RoutedUICommand("显示修订集筛选器",
             "ShowRevsetFilter", typeof(RevLogControl));
 
         //-----------------------------------------------------------------------------
@@ -1534,7 +1534,7 @@ namespace HgSccHelper
 		{
 			get
 			{
-				return String.Format("Diff with Parent {0} ({1})",
+				return String.Format("与父版本 {0} 比较（{1}）",
 					Desc.Rev, Desc.SHA1.ShortSHA1());
 			}
 		}

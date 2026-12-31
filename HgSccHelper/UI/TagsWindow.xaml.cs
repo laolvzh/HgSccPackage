@@ -92,7 +92,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Tags: '{0}'", WorkingDir);
+			Title = string.Format("标签：'{0}'", WorkingDir);
 
 			tag_timer = new DispatcherTimer();
 			tag_timer.Interval = TimeSpan.FromMilliseconds(200);
@@ -253,13 +253,13 @@ namespace HgSccHelper
 		{
 			if (String.IsNullOrEmpty(comboTag.Text))
 			{
-				MessageBox.Show("Invalid tag name", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的标签名称", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (RevDesc == null)
 			{
-				MessageBox.Show("Invalid revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -271,8 +271,8 @@ namespace HgSccHelper
 				&& !replace_tag
 				)
 			{
-				var msg = String.Format("A tag named '{0}' allready exists.\nAre you sure to replace it ?", tag_name);
-				var result = MessageBox.Show(msg, "Question", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+				var msg = String.Format("名为“{0}”的标签已存在。\n确定要替换它吗？", tag_name);
+				var result = MessageBox.Show(msg, "询问", MessageBoxButton.OKCancel, MessageBoxImage.Question);
 				
 				if (result != MessageBoxResult.OK)
 					return;
@@ -298,13 +298,13 @@ namespace HgSccHelper
 
 			if (!HgClient.AddTag(tag_name, RevDesc.SHA1, options, commit_message))
 			{
-				var msg = String.Format("An error occured while adding tag '{0}'", tag_name);
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				var msg = String.Format("添加标签“{0}”时发生错误", tag_name);
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 			else
 			{
-				var msg = String.Format("Tag '{0}' has been added", tag_name);
-				MessageBox.Show(msg, "Information", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+				var msg = String.Format("标签“{0}”已添加", tag_name);
+				MessageBox.Show(msg, "信息", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
 				UpdateContext.IsTagsChanged = true;
 				if ((options & HgTagOptions.Local) != HgTagOptions.Local)
@@ -339,7 +339,7 @@ namespace HgSccHelper
 		{
 			if (TagDesc == null)
 			{
-				MessageBox.Show("Invalid tag name", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的标签名称", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
@@ -352,13 +352,13 @@ namespace HgSccHelper
 
 			if (!HgClient.RemoveTag(tag_name, options))
 			{
-				var msg = String.Format("An error occured while removing tag '{0}'", tag_name);
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				var msg = String.Format("移除标签“{0}”时发生错误", tag_name);
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 			else
 			{
-				var msg = String.Format("Tag '{0}' has been removed", tag_name);
-				MessageBox.Show(msg, "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+				var msg = String.Format("标签“{0}”已移除", tag_name);
+				MessageBox.Show(msg, "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 
 				UpdateContext.IsTagsChanged = true;
 				if ((options & HgTagOptions.Local) != HgTagOptions.Local)

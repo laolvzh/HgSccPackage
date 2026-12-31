@@ -106,7 +106,7 @@ namespace HgSccHelper.UI.Converters
 				return Brushes.Black;
 			}
 
-			throw new ArgumentException(String.Format("Unsupported type: {0}", targetType));
+			throw new ArgumentException(String.Format("不支持的类型：{0}", targetType));
 		}
 
 		//------------------------------------------------------------------

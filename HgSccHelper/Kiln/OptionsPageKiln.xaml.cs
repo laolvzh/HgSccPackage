@@ -38,11 +38,11 @@ namespace HgSccHelper.Kiln
 			{
 				if (!Session.Instance.Login(credentials.Site, credentials.Username, credentials.Password))
 				{
-					MessageBox.Show("Login failed", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("登录失败", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 					return;
 				}
 
-				MessageBox.Show("Login successfull", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+				MessageBox.Show("登录成功", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 		}
 

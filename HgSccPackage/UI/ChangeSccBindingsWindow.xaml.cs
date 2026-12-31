@@ -64,7 +64,7 @@ namespace HgSccPackage.UI
 		//-----------------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Change Scc Bindings");
+			Title = string.Format("更改源代码管理绑定");
 
 			listProjects.ItemsSource = SccBindItems;
 			if (listProjects.Items.Count > 0)

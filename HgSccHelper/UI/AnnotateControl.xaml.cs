@@ -37,15 +37,15 @@ namespace HgSccHelper
 	public partial class AnnotateControl : IDisposable
 	{
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand GotoLineCommand = new RoutedUICommand("Goto Line",
+		public static RoutedUICommand GotoLineCommand = new RoutedUICommand("转到行",
 			"GotoLine", typeof(AnnotateControl));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand NextChangeCommand = new RoutedUICommand("Next Change",
+		public static RoutedUICommand NextChangeCommand = new RoutedUICommand("下一处更改",
 			"NextChange", typeof(AnnotateControl));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand PrevChangeCommand = new RoutedUICommand("Prev Change",
+		public static RoutedUICommand PrevChangeCommand = new RoutedUICommand("上一处更改",
 			"PrevChange", typeof(AnnotateControl));
 
 		//-----------------------------------------------------------------------------
@@ -401,7 +401,7 @@ namespace HgSccHelper
 
 			if (results.IsBinary)
 			{
-				MessageBox.Show("Unable to annotate binary file", "Error",
+				MessageBox.Show("无法对二进制文件进行注释", "错误",
 				                MessageBoxButton.OK, MessageBoxImage.Error);
 
 				return;

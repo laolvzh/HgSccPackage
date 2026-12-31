@@ -131,7 +131,7 @@ namespace HgSccHelper
 		//-----------------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Path Edit: '{0}'", WorkingDir);
+			Title = string.Format("路径编辑：'{0}'", WorkingDir);
 
 			Url = Path;
 
@@ -152,13 +152,13 @@ namespace HgSccHelper
 
 			if (string.IsNullOrEmpty(Alias))
 			{
-				MessageBox.Show("You must enter non empty alias", "Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+				MessageBox.Show("请输入非空别名", "警告", MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}
 
 			if (string.IsNullOrEmpty(Path))
 			{
-				MessageBox.Show("You must enter non empty url", "Warning", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+				MessageBox.Show("请输入非空 URL", "警告", MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}
 
@@ -291,7 +291,7 @@ namespace HgSccHelper
 		{
 			using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 			{
-				dlg.Description = "Browse for Repository...";
+				dlg.Description = "浏览仓库...";
 				dlg.ShowNewFolderButton = false;
 
 				if (!String.IsNullOrEmpty(Url)

@@ -119,10 +119,19 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <MergeWithCTO>true</MergeWithCTO>
     </EmbeddedResource>
+    <EmbeddedResource Include="Resources.zh-CN.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="VSPackage.resx">
       <MergeWithCTO>true</MergeWithCTO>
       <ManifestResourceName>VSPackage</ManifestResourceName>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VSPackage.zh-CN.resx">
+      <ManifestResourceName>VSPackage.zh-CN</ManifestResourceName>
+      <SubType>Designer</SubType>
+      <DependentUpon>VSPackage.resx</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

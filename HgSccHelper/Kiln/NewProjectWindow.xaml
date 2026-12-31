@@ -1,7 +1,7 @@
 ﻿<Window x:Class="HgSccHelper.Kiln.NewProjectWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Create project on Kiln"        
+        Title="在 Kiln 上创建项目"        
         Loaded="Window_Loaded"        
         WindowStartupLocation="CenterScreen"
         TextOptions.TextFormattingMode="Display"
@@ -19,7 +19,7 @@
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <Label Grid.Row="0" Grid.Column="0"
-               Content="Enter project name:"
+               Content="输入项目名称："
                HorizontalAlignment="Right"
                Margin="5,5,5,0">
         </Label>
@@ -40,7 +40,7 @@
         </ComboBox>
 -->
         <Label Grid.Row="2" Grid.Column="0"
-               Content="Description:"
+               Content="说明："
                HorizontalAlignment="Right"
                Margin="5,5,5,0">
         </Label>
@@ -57,13 +57,13 @@
         <StackPanel Grid.Row="3" Grid.ColumnSpan="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
-            <Button Content="OK"
+            <Button Content="确定"
                     Click="Button_Click"
                     MinWidth="75"
                     MinHeight="25"
                     Margin="5,5,0,5">
             </Button>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     IsCancel="True"
                     MinWidth="75"
                     MinHeight="25"

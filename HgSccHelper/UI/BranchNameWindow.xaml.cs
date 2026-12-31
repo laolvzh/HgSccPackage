@@ -62,7 +62,7 @@ namespace HgSccHelper
 
 			if (String.IsNullOrEmpty(BranchName))
 			{
-				MessageBox.Show("Branch name must not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("分支名称不能为空", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 

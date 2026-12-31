@@ -14,27 +14,27 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Label Grid.Column="0" Grid.Row="0"
-                       Content="DiffTool:"
+                       Content="比较工具："
                        Margin="5"></Label>
         <ComboBox Grid.Column="1" Grid.Row="0"
                          IsReadOnly="True"
                          x:Name="comboTool"
                          Margin="5" SelectionChanged="comboTool_SelectionChanged"></ComboBox>
         <Button Grid.Column="2" Grid.Row="0"
-                        Content="Browse..."
+                        Content="浏览..."
                         Click="Browse_Click"
                         Margin="5"
                         MinHeight="23"                        
                         MinWidth="75"></Button>
         <Label Grid.Column="0" Grid.Row="1"
-                       Content="DiffArgs:"
+                       Content="比较参数："
                        Margin="5"></Label>
         <TextBox Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2"
                          x:Name="textArgs"
                          Margin="5"></TextBox>
         <CheckBox Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="2"
                   x:Name="checkUseVsDiffTool"
-                  Content="Use MS Visual Studio internal diff tool in non modal windows"
+                  Content="在非模式窗口中使用 Visual Studio 内置比较工具"
                   Margin="5"></CheckBox>
     </Grid>
 </UserControl>

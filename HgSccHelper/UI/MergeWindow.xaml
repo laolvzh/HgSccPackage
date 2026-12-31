@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="clr-namespace:HgSccHelper.UI"
-    Title="MergeWindow"
+    Title="合并"
     Height="600"
     Width="1026"
     TextOptions.TextFormattingMode="Display"
@@ -44,7 +44,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0"
                             Margin="5">
-                    <Label Content="Current revision (local):"></Label>
+                    <Label Content="当前修订版本（本地）："></Label>
                     <TextBox Text="Current desc"
                          Margin="0,5"
                          Name="currentDesc" IsReadOnly="True">
@@ -52,14 +52,14 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1"
                             Margin="0,5,5,5">
-                    <Label Content="Merge target (other):"></Label>
+                    <Label Content="合并目标（其他）："></Label>
                     <TextBox Text="Target desc"
                          Margin="0,5"
                          Name="targetDesc" IsReadOnly="True">
                     </TextBox>
                 </StackPanel>
             </Grid>
-            <GroupBox Header="Merge options"
+            <GroupBox Header="合并选项"
                       Margin="5,0,5,5">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -76,7 +76,7 @@
                                  Margin="5"
                                  Name="radioMergeWith"
                                  IsChecked="True"
-                                 Content="Merge with:"></RadioButton>
+                                 Content="合并自："></RadioButton>
                     <ComboBox Grid.Column="1" Grid.Row="0"
                               Margin="5,0,0,0"
                               Name="comboMergeTools" IsReadOnly="True"
@@ -86,15 +86,15 @@
                     <RadioButton Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"
                                  Margin="5,5,5,0"
                                  Name="radioAcceptLocal"
-                                 Content="Accept local changes"></RadioButton>
+                                 Content="接受本地更改"></RadioButton>
                     <RadioButton Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2"
                                  Margin="5,5,5,0"
                                  Name="radioAcceptOther"
-                                 Content="Accept other changes"></RadioButton>
+                                 Content="接受其他更改"></RadioButton>
                     <RadioButton Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2"
                                  Margin="5"
                                  Name="radioDoNotMerge"
-                                 Content="Do not merge, you will resolve files in commit window"></RadioButton>
+                                 Content="不合并，将在提交窗口中解决文件冲突"></RadioButton>
                 </Grid>
             </GroupBox>
         </StackPanel>
@@ -115,11 +115,11 @@
                         Orientation="Horizontal">
             <Button Name="btnMerge" MinHeight="23" MinWidth="75" Margin="5"
                         Command="{x:Static ui:Commands.MergeCommand}"
-                        Content="Merge" IsDefault="True"></Button>
-            <Button Content="Stop" MinHeight="23" MinWidth="75" Margin="5"
+                        Content="合并" IsDefault="True"></Button>
+            <Button Content="停止" MinHeight="23" MinWidth="75" Margin="5"
                         Command="{x:Static ui:Commands.StopCommand}"></Button>
             <Button MinHeight="23" MinWidth="75"
-                        Content="Close" Margin="5" IsCancel="True" Click="Close_Click"></Button>
+                        Content="关闭" Margin="5" IsCancel="True" Click="Close_Click"></Button>
         </StackPanel>
     </Grid>
 </Window>

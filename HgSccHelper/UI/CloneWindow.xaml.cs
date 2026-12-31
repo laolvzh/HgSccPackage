@@ -115,7 +115,7 @@ namespace HgSccHelper
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
 			if (!String.IsNullOrEmpty(SourcePath))
-				Title = string.Format("Clone: '{0}'", SourcePath);
+				Title = string.Format("克隆：'{0}'", SourcePath);
 			else
 				Title = "Clone";
 
@@ -286,7 +286,7 @@ namespace HgSccHelper
 			{
 				case HgThreadStatus.Completed:
 					{
-						var msg = String.Format("[Operation completed. Exit code: {0}]", completed.ExitCode);
+						var msg = String.Format("[操作已完成。退出代码：{0}]", completed.ExitCode);
 						Worker_NewMsg(msg);
 
 						CloneResult = pending_clone;
@@ -314,7 +314,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		void Error_Handler(string msg)
 		{
-			var error_msg = string.Format("[Error: {0}]", msg);
+			var error_msg = string.Format("[错误：{0}]", msg);
 			Dispatcher.Invoke(DispatcherPriority.Normal,
 					new Action<string>(Worker_NewMsg), error_msg);
 		}
@@ -331,7 +331,7 @@ namespace HgSccHelper
 		{
 			using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 			{
-				dlg.Description = "Browse for Source Repository...";
+				dlg.Description = "浏览源仓库...";
 				dlg.ShowNewFolderButton = false;
 
 				if (!String.IsNullOrEmpty(textSourcePath.Text))
@@ -351,7 +351,7 @@ namespace HgSccHelper
 		{
 			using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 			{
-				dlg.Description = "Browse for Destination Path...";
+				dlg.Description = "浏览目标路径...";
 				dlg.ShowNewFolderButton = true;
 
 				if (!String.IsNullOrEmpty(textDestPath.Text))
@@ -470,8 +470,8 @@ namespace HgSccHelper
 			dlg.CheckPathExists = true;
 			dlg.CheckFileExists = true;
 			dlg.InitialDirectory = SourcePath;
-			dlg.Filter = String.Format("{0}|*{1}", "Mercurial bundle files (*.hg)", ".hg");
-			dlg.Title = "Browse for mercurial bundle file...";
+			dlg.Filter = String.Format("{0}|*{1}", "Mercurial 包文件 (*.hg)", ".hg");
+			dlg.Title = "浏览 Mercurial 包文件...";
 			dlg.RestoreDirectory = true;
 
 			var result = dlg.ShowDialog(this);

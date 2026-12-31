@@ -99,12 +99,12 @@ namespace HgSccHelper.UI
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Rebase: '{0}'", WorkingDir);
+			Title = string.Format("变基：'{0}'", WorkingDir);
 
 			if (!HgExtensionsCache.Instance.IsExtensionEnabled(HgExtension.Rebase))
 			{
-				var msg = "In order to use rebase you have to enable rebase extension in you Mercurial.ini configuration file";
-				MessageBox.Show(msg, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				var msg = "要使用变基功能，需要在 Mercurial.ini 配置文件中启用 rebase 扩展";
+				MessageBox.Show(msg, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				Close();
 				return;
 			}
@@ -184,7 +184,7 @@ namespace HgSccHelper.UI
 
 			Destination = HgClient.GetRevisionDesc(revision);
 			if (Destination == null)
-				targetDesc.Text = "Invalid Revision";
+				targetDesc.Text = "无效的修订版本";
 			else
 				targetDesc.Text = Destination.GetDescription();
 
@@ -209,7 +209,7 @@ namespace HgSccHelper.UI
 
 			Source = HgClient.GetRevisionDesc(revision);
 			if (Source == null)
-				sourceDesc.Text = "Invalid Revision";
+				sourceDesc.Text = "无效的修订版本";
 			else
 				sourceDesc.Text = Source.GetDescription();
 
@@ -241,18 +241,18 @@ namespace HgSccHelper.UI
 		{
 			if (Destination == null)
 			{
-				MessageBox.Show("Invalid target revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的目标修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
 			if (Source == null)
 			{
-				MessageBox.Show("Invalid base revision", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("无效的基准修订版本", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
-			var msg = String.Format("Rebase revision {0} on top of {1} ?", Source.Rev, Destination.Rev);
-			var dlg_result = MessageBox.Show(msg, "Confirm rebase",
+			var msg = String.Format("要将修订版本 {0} 变基到 {1} 之上吗？", Source.Rev, Destination.Rev);
+			var dlg_result = MessageBox.Show(msg, "确认变基",
 			                                 MessageBoxButton.OKCancel,
 			                                 MessageBoxImage.Question);
 
@@ -262,11 +262,11 @@ namespace HgSccHelper.UI
 			var hg_rebase = new HgRebase();
 			if (!hg_rebase.Rebase(WorkingDir, Source.Rev.ToString(), Destination.Rev.ToString()))
 			{
-				MessageBox.Show("An error occured while rebase", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				MessageBox.Show("变基时发生错误", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
 				return;
 			}
 
-			MessageBox.Show("Rebase was successfull", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+			MessageBox.Show("变基成功", "信息", MessageBoxButton.OK, MessageBoxImage.Information);
 
 			DialogResult = true;
 			Close();

@@ -76,7 +76,7 @@ namespace HgSccHelper.BitBucket
 		{
 			if (String.IsNullOrEmpty(RepositoryName))
 			{
-				MessageBox.Show("Repository name must not be empty", "Error",
+				MessageBox.Show("仓库名称不能为空", "错误",
 				                MessageBoxButton.OK, MessageBoxImage.Exclamation);
 				return;
 			}

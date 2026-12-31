@@ -1,4 +1,4 @@
-//=========================================================================
+п»ї//=========================================================================
 // Copyright 2009 Sergey Antonov <sergant_@mail.ru>
 // 
 // This software may be used and distributed according to the terms of the
@@ -816,8 +816,8 @@ namespace HgSccPackage
 				if (storage == null)
 					storage = new SccProviderStorage();
 
-				// FIXME: Проверить что путь у солюшена выше по иерархии чем у проекта
-				// а также что у проекта нет репозитория
+				// FIXME: РџСЂРѕРІРµСЂРёС‚СЊ С‡С‚Рѕ РїСѓС‚СЊ Сѓ СЃРѕР»СЋС€РµРЅР° РІС‹С€Рµ РїРѕ РёРµСЂР°СЂС…РёРё С‡РµРј Сѓ РїСЂРѕРµРєС‚Р°
+				// Р° С‚Р°РєР¶Рµ С‡С‚Рѕ Сѓ РїСЂРѕРµРєС‚Р° РЅРµС‚ СЂРµРїРѕР·РёС‚РѕСЂРёСЏ
 				if (!storage.IsValid)
 				{
 					var err = storage.Init(work_dir, SccOpenProjectFlags.None);
@@ -969,7 +969,7 @@ namespace HgSccPackage
 					pbstrTooltipText = "Added";
 					break;
 				case SourceControlStatus.scsCopied:
-					pbstrTooltipText = "Copied from other file";
+					pbstrTooltipText = "е¤Ќе€¶и‡Єе…¶д»–ж–‡д»¶";
 					break;
 				case SourceControlStatus.scsDeleted:
 					pbstrTooltipText = "Deleted";
@@ -1426,7 +1426,7 @@ namespace HgSccPackage
 				pdwQSResult = (uint)tagVSQuerySaveResult.QSR_NoSave_Cancel;
 			}
 
-			// FIXME: Переделать на сохранение только нужных файлов
+			// FIXME: РџРµСЂРµРґРµР»Р°С‚СЊ РЅР° СЃРѕС…СЂР°РЅРµРЅРёРµ С‚РѕР»СЊРєРѕ РЅСѓР¶РЅС‹С… С„Р°Р№Р»РѕРІ
 /*
 			var sol = (IVsSolution)_sccProvider.GetService(typeof(SVsSolution));
 			sol.SaveSolutionElement((uint)__VSSLNSAVEOPTIONS.SLNSAVEOPT_SaveIfDirty, null, 0);
@@ -1636,7 +1636,7 @@ namespace HgSccPackage
 
 					if (!storage.Copy(new_path, old_path))
 					{
-						Logger.WriteLine("Copy failed");
+						Logger.WriteLine("е¤Ќе€¶е¤±иґҐ");
 
 						List<string> files;
 						if (!files_map.TryGetValue(storage, out files))
@@ -2083,8 +2083,8 @@ namespace HgSccPackage
 							err = storage.Init(wnd.ResultLocation, SccOpenProjectFlags.CreateIfNew);
 							if (err != SccErrors.Ok)
 							{
-								var msg = String.Format("Unable to create repository at folowing location:\n{0}", wnd.ResultLocation);
-								System.Windows.Forms.MessageBox.Show(msg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+								var msg = String.Format("ж— жі•ењЁд»Ґдё‹дЅЌзЅ®е€›е»єд»“еє“пјљ\n{0}", wnd.ResultLocation);
+								System.Windows.Forms.MessageBox.Show(msg, "й”™иЇЇ", MessageBoxButtons.OK, MessageBoxIcon.Error);
 								return false;
 							}
 						}
@@ -2146,8 +2146,8 @@ namespace HgSccPackage
 							err = storage.Init(wnd.ResultLocation, SccOpenProjectFlags.CreateIfNew);
 							if (err != SccErrors.Ok)
 							{
-								var msg = String.Format("Unable to create repository at folowing location:\n{0}", wnd.ResultLocation);
-								System.Windows.Forms.MessageBox.Show(msg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+								var msg = String.Format("ж— жі•ењЁд»Ґдё‹дЅЌзЅ®е€›е»єд»“еє“пјљ\n{0}", wnd.ResultLocation);
+								System.Windows.Forms.MessageBox.Show(msg, "й”™иЇЇ", MessageBoxButtons.OK, MessageBoxIcon.Error);
 								return false;
 							}
 						}
@@ -2922,8 +2922,8 @@ namespace HgSccPackage
 				{
 					Logger.WriteLine("Error: {0}", error);
 
-					var msg = String.Format("Unable to load solution:\n{0}", solution_file);
-					MessageBox.Show(msg, "Error", MessageBoxButtons.OK,
+					var msg = String.Format("ж— жі•еЉ иЅЅи§Је†іж–№жЎ€пјљ\n{0}", solution_file);
+					MessageBox.Show(msg, "й”™иЇЇ", MessageBoxButtons.OK,
 					                MessageBoxIcon.Error);
 				}
 				return;
@@ -2950,8 +2950,8 @@ namespace HgSccPackage
 					{
 						Logger.WriteLine("Error: {0}", error);
 
-						var msg = String.Format("Unable to load solution:\n{0}", solution_file);
-						MessageBox.Show(msg, "Error", MessageBoxButtons.OK,
+						var msg = String.Format("ж— жі•еЉ иЅЅи§Је†іж–№жЎ€пјљ\n{0}", solution_file);
+						MessageBox.Show(msg, "й”™иЇЇ", MessageBoxButtons.OK,
 										MessageBoxIcon.Error);
 					}
 					return;
@@ -2965,7 +2965,7 @@ namespace HgSccPackage
 			using (var proxy = new WpfToWinFormsProxy<OptionsWindow>())
 			{
 				var wnd = proxy.Wnd;
-				wnd.Title = "HgSccPackage options";
+				wnd.Title = "HgSccPackage йЂ‰йЎ№";
 				wnd.AddPage(new OptionsPageMain());
 				wnd.AddPage(new OptionsPageTheme());
 				wnd.AddPage(new OptionsPageDiffTools());

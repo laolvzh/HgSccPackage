@@ -163,7 +163,7 @@ namespace HgSccHelper
 				FileName = file_info.CopiedFrom;
 			}
 
-			Title = string.Format("File History: '{0}'", FileName);
+			Title = string.Format("文件历史：'{0}'", FileName);
 
 			var tt = Stopwatch.StartNew();
 			var rename_parts = TrackRenames(HgClient, FileName, Rev ?? "");

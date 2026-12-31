@@ -53,42 +53,42 @@
         </Grid.RowDefinitions>
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Diff Previous"
+                <Button Content="与上一版本比较"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.DiffPreviousCommand}"
                         MinWidth="75" />
-                <Button Content="Diff Two Revisions"
+                <Button Content="比较两个修订版本"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.DiffTwoRevisionsCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="File History"
+                <Button Content="文件历史"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.FileHistoryCommand}"
                         MinWidth="75" />
-                <Button Content="Annotate"
+                <Button Content="文件注释"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.AnnotateCommand}"
                         MinWidth="75" />
-                <Button Content="Grep"
+                <Button Content="搜索"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.GrepCommand}"
                         MinWidth="75" />
-                <Button Content="View File"
+                <Button Content="查看文件"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ViewFileCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Update to Revision"
+                <Button Content="更新到修订版本"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.UpdateCommand}"
                         MinWidth="75" />
-                <Button Content="Add/Remove Tag"
+                <Button Content="添加/移除标签"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.TagsCommand}"
                         MinWidth="75" />
                 <Separator />
-                <Button Content="Archive Revision"
+                <Button Content="归档修订版本"
                         Margin="5,2,0,2"
                         Command="{x:Static ui:Commands.ArchiveCommand}"
                         MinWidth="75" />
@@ -149,10 +149,10 @@
                 </ListView.ContextMenu>
                 <ListView.View>
                     <GridView x:Name="listChangesGrid">
-                        <GridViewColumn Header="Rev" Width="70" DisplayMemberBinding="{Binding ChangeDesc.Rev}" />
-                        <GridViewColumn Header="Desc" Width="500"  CellTemplate="{StaticResource myCellTemplateDesc}"/>
-                        <GridViewColumn Header="Author" Width="250" DisplayMemberBinding="{Binding ChangeDesc.Author}" />
-                        <GridViewColumn Header="Date" Width="150" DisplayMemberBinding="{Binding ChangeDesc.Date}" />
+                        <GridViewColumn Header="修订版本" Width="70" DisplayMemberBinding="{Binding ChangeDesc.Rev}" />
+                        <GridViewColumn Header="说明" Width="500"  CellTemplate="{StaticResource myCellTemplateDesc}"/>
+                        <GridViewColumn Header="作者" Width="250" DisplayMemberBinding="{Binding ChangeDesc.Author}" />
+                        <GridViewColumn Header="日期" Width="150" DisplayMemberBinding="{Binding ChangeDesc.Date}" />
                     </GridView>
                 </ListView.View>
                 <ListView.Resources>
@@ -167,13 +167,13 @@
             <StackPanel Grid.Row="1"
                         DataContext="{Binding Path=SelectedItem.ChangeDesc, ElementName=listChanges, Mode=OneWay}"
                         Orientation="Horizontal" Margin="0, 0, 0, 5">
-                <Label Content="Changeset:" />
+                <Label Content="变更集：" />
                 <TextBox Text="{Binding Path=Rev}" IsReadOnly="True" Margin="5, 0" MinWidth="70"/>
                 <Label Content=":" />
                 <TextBox Text="{Binding Path=SHA1}" IsReadOnly="True" Margin="5, 0" MinWidth="120"/>
-                <Label Content="Author:" />
+                <Label Content="作者：" />
                 <TextBox Text="{Binding Path=Author}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
-                <Label Content="Date:" />
+                <Label Content="日期：" />
                 <TextBox Text="{Binding Path=Date}" IsReadOnly="True" Margin="5, 0" MinWidth="150"/>
             </StackPanel>
             <TextBox Grid.Row="2" Name="textChangeDesc"
@@ -258,8 +258,8 @@
                             </ListView.ContextMenu>
                             <ListView.View>
                                 <GridView>
-                                    <GridViewColumn Header="Status" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
-                                    <GridViewColumn Header="File" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
+                                    <GridViewColumn Header="状态" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
+                                    <GridViewColumn Header="文件" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
                                 </GridView>
                             </ListView.View>
                             <ListView.Resources>
@@ -316,8 +316,8 @@
                             </ListView.ContextMenu>
                             <ListView.View>
                                 <GridView>
-                                    <GridViewColumn Header="Status" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
-                                    <GridViewColumn Header="File" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
+                                    <GridViewColumn Header="状态" Width="90" CellTemplate="{StaticResource statusCellTemplate}" />
+                                    <GridViewColumn Header="文件" Width="850"  DisplayMemberBinding="{Binding FileInfo.FileViewString}" />
                                 </GridView>
                             </ListView.View>
                             <ListView.Resources>
@@ -341,7 +341,7 @@
                           Collapsed="expanderDiff_Collapsed"
                           x:Name="expanderDiff">
                     <Expander.Header>
-                        <Label Content="Show Diff">
+                        <Label Content="显示差异">
                             <Label.LayoutTransform>
                                 <RotateTransform Angle="270"></RotateTransform>
                             </Label.LayoutTransform>

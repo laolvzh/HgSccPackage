@@ -31,23 +31,23 @@ namespace HgSccHelper
 	public partial class SynchronizeWindow : Window
 	{
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand IncomingCommand = new RoutedUICommand("Incoming",
+		public static RoutedUICommand IncomingCommand = new RoutedUICommand("传入",
 			"Incoming", typeof(SynchronizeWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand PullCommand = new RoutedUICommand("Pull",
+		public static RoutedUICommand PullCommand = new RoutedUICommand("拉取",
 			"Pull", typeof(SynchronizeWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand OutgoingCommand = new RoutedUICommand("Outgoing",
+		public static RoutedUICommand OutgoingCommand = new RoutedUICommand("传出",
 			"Outgoing", typeof(SynchronizeWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand PushCommand = new RoutedUICommand("Push",
+		public static RoutedUICommand PushCommand = new RoutedUICommand("推送",
 			"Push", typeof(SynchronizeWindow));
 
 		//-----------------------------------------------------------------------------
-		public static RoutedUICommand SynchronizeSettingsCommand = new RoutedUICommand("Settings",
+		public static RoutedUICommand SynchronizeSettingsCommand = new RoutedUICommand("设置",
 			"Settings", typeof(SynchronizeWindow));
 
 		//-----------------------------------------------------------------------------
@@ -165,19 +165,19 @@ namespace HgSccHelper
 			};
 
 			after_pull_actions = new List<string>();
-   			after_pull_actions.Add("Nothing");
-			after_pull_actions.Add("Update");
+   			after_pull_actions.Add("无操作");
+			after_pull_actions.Add("更新");
 			if (HgExtensionsCache.Instance.IsExtensionEnabled(HgExtension.Rebase))
-				after_pull_actions.Add("Rebase");
+				after_pull_actions.Add("变基");
 
 			comboAfterPull.ItemsSource = after_pull_actions;
-			comboAfterPull.SelectedItem = "Update";
+			comboAfterPull.SelectedItem = "更新";
 		}
 
 		//------------------------------------------------------------------
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
-			Title = string.Format("Synchronize: '{0}'", WorkingDir);
+			Title = string.Format("同步：'{0}'", WorkingDir);
 
 			textUsername.IsEnabled = false;
 			passwordBox.IsEnabled = false;
@@ -185,7 +185,10 @@ namespace HgSccHelper
 			radioRevision.IsChecked = true;
 
 			string after_pull;
-			Cfg.Get(CfgPath, "AfterPull", out after_pull, "Update");
+			Cfg.Get(CfgPath, "AfterPull", out after_pull, "更新");
+			if (after_pull == "Nothing") after_pull = "无操作";
+			else if (after_pull == "Update") after_pull = "更新";
+			else if (after_pull == "Rebase") after_pull = "变基";
 			if (after_pull_actions.Contains(after_pull))
 				comboAfterPull.SelectedItem = after_pull;
 
@@ -460,17 +463,17 @@ namespace HgSccHelper
 			
 			switch (comboAfterPull.Text)
 			{
-				case "Nothing":
+				case "无操作":
 					{
 						break;
 					}
-				case "Update":
+				case "更新":
 					{
 						builder.Append("-u");
 						UpdateContext.IsParentChanged = true;
 						break;
 					}
-				case "Rebase":
+				case "变基":
 					{
 						builder.Append("--rebase");
 						UpdateContext.IsParentChanged = true;
@@ -604,7 +607,7 @@ namespace HgSccHelper
 			{
 				case HgThreadStatus.Completed:
 					{
-						var msg = String.Format("[Operation completed. Exit code: {0}]", completed.ExitCode);
+						var msg = String.Format("[操作已完成。退出代码：{0}]", completed.ExitCode);
 						Worker_NewMsg(msg);
 
 						if (	completed.ExitCode == 0
@@ -644,7 +647,7 @@ namespace HgSccHelper
 		//------------------------------------------------------------------
 		void Error_Handler(string msg)
 		{
-			var error_msg = string.Format("[Error: {0}]", msg);
+			var error_msg = string.Format("[错误：{0}]", msg);
 			Dispatcher.Invoke(DispatcherPriority.Normal,
 					new Action<string>(Worker_NewMsg), error_msg);
 		}
@@ -661,7 +664,7 @@ namespace HgSccHelper
 		{
 			using (var dlg = new System.Windows.Forms.FolderBrowserDialog())
 			{
-				dlg.Description = "Browse for repository...";
+				dlg.Description = "浏览仓库...";
 				dlg.ShowNewFolderButton = false;
 				dlg.SelectedPath = WorkingDir;
 				
@@ -739,8 +742,8 @@ namespace HgSccHelper
 			dlg.CheckPathExists = true;
 			dlg.CheckFileExists = true;
 			dlg.InitialDirectory = WorkingDir;
-			dlg.Filter = String.Format("{0}|*{1}", "Mercurial bundle files (*.hg)", ".hg");
-			dlg.Title = "Browse for mercurial bundle file...";
+			dlg.Filter = String.Format("{0}|*{1}", "Mercurial 包文件 (*.hg)", ".hg");
+			dlg.Title = "浏览 Mercurial 包文件...";
 			dlg.RestoreDirectory = true;
 
 			var result = dlg.ShowDialog(this);
